@@ -2,7 +2,7 @@
 
 Robert Martinez (REM2) · Preprint · November 29, 2026
 
-[Download the short account (PDF, 29 pages)](https://github.com/rmrhproof-sudo/grhdlf-short/releases/download/v1/GRHDLF_PartI.pdf)
+[View the short account (PDF, 29 pages)](GRHDLF_PartI.pdf) · [Download PDF](https://github.com/rmrhproof-sudo/grhdlf-short/releases/download/v1/GRHDLF_PartI.pdf)
 
 [Download the Lean sources and verification records (ZIP)](https://github.com/rmrhproof-sudo/grhdlf-short/releases/download/v1/GRHDLF-PartI-Lean.zip)
 
