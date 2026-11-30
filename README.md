@@ -16,7 +16,7 @@ Earlier versions of the arguments in Sections 1–5 appear in the author’s ful
 
 Comparator matched nine headline statements, including the oscillation theorem, the fourth-power equivalence, the twisted criterion, the cited estimate, and the RH and GRH conclusions. The Lean default and paranoid checkers, nanoda, con-leche, and con-ron accepted the exported solution. Appendix A identifies the relevant Lean declarations and the results that use Ingham’s density theorem as an explicit hypothesis.
 
-Comparator ran on macOS without the Linux sandbox (`--inadvisably-no-sandbox`). The companion run omitted lean4lean for lack of memory. lean4lean accepted the pinned upstream release in [A. Sutherland’s verification](https://math.mit.edu/~drew/shortgrh/).
+Comparator ran on macOS without the Linux sandbox (`--inadvisably-no-sandbox`). The companion run omitted lean4lean. lean4lean accepted the pinned upstream release in [A. Sutherland’s verification](https://math.mit.edu/~drew/shortgrh/).
 
 The ZIP includes the companion files, pinned dependencies, build instructions, a check record (`CHECKS.md`), and the saved logs. On November 29, 2026, a build from a fresh extraction completed 9,977 jobs with exit status 0 (`lake build Challenge Solution`). The release ZIP contains the same Lean sources and Lake configuration. `clean-build.log` records the build with pinned dependencies and the Mathlib cache. The saved Comparator and five-checker runs used the original layout.
 
