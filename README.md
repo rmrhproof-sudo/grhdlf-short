@@ -4,7 +4,7 @@ Robert Martinez (REM2) · Preprint · November 29, 2026
 
 [View the short account (PDF, 29 pages)](GRHDLF_PartI.pdf) · [Download PDF](https://github.com/rmrhproof-sudo/grhdlf-short/releases/download/v1/GRHDLF_PartI.pdf)
 
-[Download the Lean sources and verification records (ZIP)](https://github.com/rmrhproof-sudo/grhdlf-short/releases/download/v1/GRHDLF-PartI-Lean.zip)
+[Download the Lean sources and verification records (ZIP)](https://github.com/rmrhproof-sudo/grhdlf-short/releases/download/v1/GRHDLF-PartI-Lean-2026-11-30.zip)
 
 This paper proves that the Riemann hypothesis is equivalent to a one-sided inequality for a smoothed prime-power sum at fourth powers. The inequality must hold throughout arbitrarily late blocks of fourth powers. The analytic argument shows that a zeta zero with real part greater than $\beta$ forces the smoothed remainder to exceed $X^\beta$ somewhere in every sufficiently late interval $[Y,Y^{1+\delta}]$, for each $\delta>0$ and $\tfrac12\le\beta<1$. Convex interpolation gives the passage from the fourth powers to a full interval.
 
@@ -23,4 +23,4 @@ The ZIP includes the companion files, pinned dependencies, build instructions, a
 ## SHA-256
 
 - `GRHDLF_PartI.pdf` — `61fca032b6886bba3027f9f20ff43d0f91fee7e3bd670c6c8ef8ce3e406fb427`
-- `GRHDLF-PartI-Lean.zip` — `44eb3064cfc01367d539c865dd3251b83afba2d14b0eeba48b227532206ebdc5`
+- `GRHDLF-PartI-Lean-2026-11-30.zip` — `7c1fdffc99b3815b59f0e49a3345cab9c9f27ea6182ffa6383361b9acab35ec8`
