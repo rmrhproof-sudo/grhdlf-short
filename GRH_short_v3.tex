@@ -1,0 +1,2777 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\setlength{\emergencystretch}{2em}
+\usepackage[hidelinks]{hyperref}\hypersetup{pdftitle={On the Generalized Riemann Hypothesis for Dirichlet and Artin L-Functions: A Short Account},pdfauthor={(REM2)\unichar{"00B9}\unichar{"207A}\unichar{"1D4B}}}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{statementK}{Statement K}
+\newtheorem*{statementKtwo}{Statement K$_2$}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{plain}
+\newcommand{\gE}{\gamma_{\mathrm E}}
+\newcommand{\introhead}[1]{\subsection*{#1}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+
+\title[On the Generalized Riemann Hypothesis]{On the Generalized Riemann Hypothesis for Dirichlet \\ and Artin $L$-Functions: A Short Account}
+\author[R. Martinez]{(REM2)$^{1 + \epsilon}$}
+\dedicatory{Dedicated to Arthur Strong Wightman (1922--2013)}
+\email{remartin2@post.harvard.edu, rmrhproof@gmail.com}
+
+\date{December 6, 2026. Version~3}
+\subjclass[2020]{Primary 11M26; Secondary 11N05, 11R42}
+\keywords{Riemann hypothesis, generalized Riemann hypothesis, Dirichlet $L$-functions, von Mangoldt function, explicit formula, theta lifts, Dedekind zeta functions, Artin $L$-functions}
+
+\usepackage{booktabs,longtable,array,enumitem}
+\providecommand{\CC}{\mathbb{C}}\providecommand{\Q}{\mathbb{Q}}\providecommand{\eps}{\varepsilon}\providecommand{\ASK}{\mathrm{ASK}}\providecommand{\MAIN}{\mathrm{MAIN}}\providecommand{\De}{\mathrm{De}}\providecommand{\Th}{\mathrm{Th}}\providecommand{\Gh}{\widehat{G}}\providecommand{\pa}{\pi}\providecommand{\pos}[1]{\left(#1\right)_{+}}\providecommand{\abs}[1]{\left|#1\right|}\providecommand{\norm}[1]{\left\|#1\right\|}\providecommand{\Ga}{\Gamma}\providecommand{\Oc}{\mathcal{O}}\providecommand{\fp}{\mathfrak{p}}\providecommand{\Sha}{\mathrm{III}}\providecommand{\rk}{\operatorname{rk}}\providecommand{\ord}{\operatorname{ord}}\providecommand{\len}{\operatorname{len}}\providecommand{\sz}{\operatorname{sz}}
+\newtheorem*{theoremA}{Theorem A}\newtheorem*{theoremB}{Theorem B}\newtheorem*{theoremC}{Theorem C}\newtheorem*{theoremC2}{Theorem C2}\newtheorem*{maincor}{Corollary}\newtheorem{example}[theorem]{Example}
+
+\begin{document}
+\raggedbottom
+
+\begin{abstract}
+Let $\Lambda$ be the von Mangoldt function, $\gE$ Euler's constant, and
+$\{v\}$ the fractional part of $v$. We prove that the Riemann hypothesis
+is equivalent to the following statement: for every $\varepsilon>0$
+there exist a constant $C_\varepsilon>0$ and arbitrarily large
+integers $M$ such that
+\[
+ \sum_{n\le m^{4}}\Lambda(n)\Bigl(1-\Bigl\{\frac{m^{4}}{n}\Bigr\}\Bigr)
+ \ \ge\ \gE\,m^{4}-C_\varepsilon\,m^{2+\varepsilon}
+\]
+for all integers $m$ with $M\le m\le\lceil M^{5/4}\rceil$. The proof
+rests on an oscillation theorem for the function
+\[
+ E(X)=\sum_{n\le X}\Lambda(n)\Bigl(\frac Xn-1\Bigr)-X\log X+(1+\gE)X .
+\]
+Let $\tfrac12\le\beta<1$. If the zeta function has a zero with real
+part greater than $\beta$, then for every $\delta>0$ and every
+sufficiently large $Y$ the interval $[Y,Y^{1+\delta}]$ contains a point $X$ with
+$E(X)>X^{\beta}$. Hence, for any fixed $\delta>0$, the Riemann hypothesis
+follows from an upper bound $E(X)\le C_\theta X^{\theta}$, for each $\theta>\tfrac12$, on
+intervals $[Y,Y^{1+\delta}]$ with $Y$ arbitrarily large; no lower bound
+for $E$ is needed, and nothing is assumed outside these intervals. The
+inequality above is such a bound at the fourth powers $X=m^{4}$, and a
+convexity argument extends it to all $X$ between $M^{4}$ and $M^{5}$.
+We use an eventual upper bound of this kind for a quadratic twist of $E$
+restricted to an arithmetic progression. An oscillation theorem for these
+twisted sums, together with that bound for the required moduli and twists,
+gives the Riemann hypothesis and the generalized Riemann hypothesis for
+Dirichlet $L$-functions. In particular, the fourth-power inequality holds.
+As consequences we obtain
+\[
+ |E(X)-\log 2\pi|\le(2+\gE-\log4\pi)\sqrt X+\tfrac14X^{-2}\qquad(X\ge2),
+\]
+in which the coefficient of $\sqrt X$ is asymptotically optimal, and an
+asymptotic formula with error $O(\sqrt x)$ for a weighted sum over the
+primes in $(x,2x]$. The generalized Riemann hypothesis for Dirichlet $L$-functions also gives the Riemann
+hypothesis for the Dedekind zeta function of every abelian number field, and for its twists by Dirichlet
+characters composed with the norm. The oscillation theorem and the criterion extend to the Dedekind zeta function
+of every number field and give, through Heilbronn's positivity argument, a criterion for the Artin $L$-functions of
+every finite Galois extension to have no zeros and no poles off the critical line.
+The twisted bound is proved in the author's paper on the generalized Riemann hypothesis for Dirichlet
+$L$-functions and abelian number fields, as a complete proof in prose that follows the Lean code released by
+Alp\"oge (20 November 2026) and by Sernau et al.\ (25 November 2026),
+employees of Anthropic, in collaboration with an internal, unreleased
+model of Claude; we cite it from there.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\introhead{Background}
+In his memoir of 1859 Riemann \cite{Riemann} expressed the number of
+primes below a given bound through the zeros of the function
+$\zeta(s)$, and stated as very probable that all its nontrivial zeros
+have real part $\tfrac12$. This statement is the Riemann hypothesis (RH). In
+1896 Hadamard \cite{Hadamard} and de la Vall\'ee Poussin \cite{VP}
+proved that $\zeta$ has no zero on the line $\re s=1$ and deduced the
+prime number theorem $\psi(x)\sim x$, where
+$\psi(x)=\sum_{n\le x}\Lambda(n)$ and $\Lambda$ is the von Mangoldt
+function. The position of the zeros determines the error term. Let
+$B$ be the supremum of the real parts of the nontrivial zeros, so that
+$\tfrac12\le B\le1$ and the Riemann hypothesis is the statement
+$B=\tfrac12$. Then $\psi(x)-x=O(x^{B}\log^{2}x)$; in
+particular, as von Koch \cite{vonKoch} showed in 1901, the Riemann
+hypothesis gives an error term of order $\sqrt x$ up to logarithms.
+Conversely, an estimate $\psi(x)-x=O(x^{1/2+\varepsilon})$ for every
+$\varepsilon>0$ implies the hypothesis. An account of these results is
+given in \cite[Chapters~IV and~V]{Ingham}.
+
+The exponent $B$ is best possible, even for bounds from one side.
+Schmidt \cite{Schmidt} proved that $\psi(x)-x=\Omega_\pm(x^{1/2})$ and
+that
+\[
+ \psi(x)-x=\Omega_{\pm}\bigl(x^{B-\varepsilon}\bigr)
+ \qquad(\varepsilon>0),
+\]
+as recorded in \cite[Ch.~V, Thms.~32 and~33]{Ingham}. Thus if
+$\theta<B$ then neither $\psi(x)-x\le Cx^{\theta}$ nor
+$\psi(x)-x\ge-Cx^{\theta}$ holds for all large $x$, whatever the
+constant $C$. The proof in Ingham uses Landau's theorem \cite{Landau}
+that a Dirichlet integral whose real integrand has eventually constant
+sign has a singularity at the real point of its finite convergence
+line. Consequently a bound from above alone,
+$\psi(x)-x\le C_\theta x^{\theta}$ for all large $x$ and each
+$\theta>\tfrac12$, implies the Riemann hypothesis. In 1914 Littlewood
+\cite{Littlewood} proved the deeper fact that the difference between the
+number of primes up to $x$ and the logarithmic integral changes sign
+infinitely often.
+
+Landau's argument requires the bound for all large $x$. Kaczorowski
+and Pintz \cite[Theorem, pp.~441--442, (1.7)--(1.8)]{KP} localized the
+oscillation under hypotheses on the nonreal singularities of the Mellin
+transform. In the meromorphic case of Remark~\ref{rem:KP}, if $\Theta$
+is the abscissa of regularity of the Mellin transform of a real function
+$f$, each interval $[Y^{1-\varepsilon},Y]$
+for $0<\varepsilon<1$ and sufficiently large $Y$ contains values of both
+signs with $|f(x)|\ge x^{\Theta-\varepsilon}$. A bound from above is therefore needed
+only on a sequence of intervals $[Y,Y^{1+\delta}]$ with $Y\to\infty$.
+Statements of this kind are the subject of the present paper.
+
+A second line of work studies the zeros directly. Hardy \cite{Hardy}
+proved in 1914 that infinitely many of them lie on the critical line
+$\re s=\tfrac12$. Selberg \cite{Selberg} proved that a positive
+proportion do, Levinson \cite{Levinson} that more than one third do,
+and Conrey \cite{Conrey} that more than two fifths do. The hypothesis
+has been verified by computation for every nontrivial zero $\rho$ with
+$0<\im\rho\le3\cdot10^{12}$ \cite[Theorem~1]{PT}.
+
+On 20 November 2026 Alp\"oge, an employee of Anthropic, released Lean code giving a formal proof,
+checked by computer, of the Riemann hypothesis and of the corresponding statement for Dirichlet
+$L$-functions \cite{Lean}. It was found in collaboration with an internal, unreleased model of
+Claude, and announced by him the same day \cite{Alpoge}. Among the statements
+which the formal proof establishes is a one-sided estimate of the kind
+described above, for a smoothed form of $\psi(x)-x$. On 25 November 2026 Sernau et al., also employees of Anthropic,
+released Lean code for a much shorter version of that formal proof, produced in collaboration with
+an internal, unreleased model of Claude and organized around a single main inequality \cite{Sernau}.
+Neither release was accompanied by a paper giving the proof in prose
+\cite[p.~1]{Alpoge}, \cite{Sernau}. The present
+paper, which draws on work begun more than a decade ago, shows by classical
+means that the Riemann hypothesis is equivalent to an inequality for a sum
+over prime powers, taken at the fourth powers of integers, and that it follows
+from a one-sided bound for a twisted form of that sum, valid for all sufficiently large $X$.
+The twisted bound (Theorem~\ref{n:thm:onesided}) is proved in full in the author's paper \cite{GRHvthreeb},
+as Theorem~6.1 there, by a complete proof in prose that follows the argument of Alp\"oge and Claude as
+organized in the shortened release, and we cite it from there. Sections~\ref{sec:intro}--\ref{sec:consequences}
+of the present paper state the results of Part~I of \cite{GRHvthreeb}, with the same numbering. Every result in them, except
+Theorem~\ref{ab:thm:factor}, which is cited from \cite{Washington}, and Remark~\ref{tw:rem:kp}, which makes no
+formal claim, has a Lean statement proved in the package accompanying \cite{GRHvthreeb}, for
+Theorems~\ref{thm:fixed-ratio} and~\ref{thm:signed-k} and Corollary~\ref{cor:fixed-ratio} with Ingham's density theorem
+as a stated hypothesis; the results of
+Section~\ref{sec:fields} are proved in prose. Appendix~\ref{app:lean} lists the formal statements.
+
+\introhead{The oscillation theorem}
+Let $\gE$ denote Euler's constant. For $X\ge1$ put
+\begin{equation}\label{eq:E}
+ E(X)=\sum_{n\le X}\Lambda(n)\Bigl(\frac Xn-1\Bigr)-X\log X+(1+\gE)X .
+\end{equation}
+We have $E(X)/X=\int_1^{X}(\psi(t)-t)\,t^{-2}\,dt+1+\gE$, so $E$ is a
+smoothed form of $\psi(x)-x$. It is continuous, and the zeros of the
+zeta function enter it through the formula
+\[
+ E(X)=\log 2\pi+\sum_{\rho}\frac{X^{\rho}}{\rho(1-\rho)}
+       -\sum_{k\ge1}\frac{X^{-2k}}{2k(2k+1)}\qquad(X\ge1),
+\]
+in which $\rho$ runs over the nontrivial zeros, counted with
+multiplicity, and the series converge absolutely
+(Lemma~\ref{lem:explicit}). A zero $\rho$ thus contributes a term of
+absolute value proportional to $X^{\re\rho}$. The main result of the
+paper is the following.
+
+\begin{theorem}[RH]\label{thm:RH}
+Every nontrivial zero of the Riemann zeta function has real part
+$\tfrac12$.
+\end{theorem}
+
+The proof has an analytic part and an arithmetic part. The analytic part
+is an oscillation theorem for $E$.
+
+\begin{theorem}\label{thm:intro-excursion}
+Let $\tfrac12\le\beta<1$ and $\delta>0$, and suppose that the zeta
+function has a zero with real part greater than $\beta$. Then there is
+$Y_0$ such that for every $Y\ge Y_0$ the interval $[Y,Y^{1+\delta}]$
+contains a point $X$ with $E(X)>X^{\beta}$.
+\end{theorem}
+
+Thus an upper bound for $E$ on a sequence of intervals excludes zeros to
+the right of the critical line. Precisely, fix $\delta>0$. Then RH holds
+if and only if for every $\theta>\tfrac12$ there exist a constant
+$C_\theta$ and arbitrarily large $Y$ with
+\begin{equation}\label{eq:window}
+ E(X)\le C_\theta X^{\theta}\qquad(Y\le X\le Y^{1+\delta})
+\end{equation}
+(Corollary~\ref{cor:criterion}). No bound from below is required, the
+exponent need not be $\tfrac12$, and nothing is assumed outside the
+intervals, where the proof uses only the elementary estimate
+$|E(X)|\le C_{\rm triv}X^{2}$. Theorem~\ref{thm:intro-excursion} itself, and
+with it the fact that \eqref{eq:window} implies RH, can also be deduced
+from the theorem of Kaczorowski and Pintz \cite[pp.~441--442, (1.7)--(1.8)]{KP}; see
+Remark~\ref{rem:KP}. The proof given here is direct and does not use
+that theorem.
+
+The intervals can be taken much shorter. For $\tfrac12<\theta<1$ let
+$M_\theta$ be the sum of $1/|\im\rho|$ over the nontrivial zeros with
+real part at least $\theta$, which is finite by Ingham's density
+theorem, and put $A_\theta=\exp(1+3\pi M_\theta)$. Then RH holds if and
+only if for every $\theta\in(\tfrac12,1)$ there are a constant
+$C_\theta$ and arbitrarily large $Y$ with $E(X)\le C_\theta X^{\theta}$
+for $Y\le X\le A_\theta Y$ (Corollary~\ref{cor:fixed-ratio}). The ratio
+of the endpoints is bounded in terms of $\theta$ alone. The proof
+(Theorem~\ref{thm:fixed-ratio}) integrates $E(e^{t})$ against
+nonnegative weights of bounded support. They are built from a compactly
+supported probability measure whose exponential moments vanish at the
+prescribed shifted zero frequencies outside a finite set, and from a
+polynomial in the differentiation operator applied to a smooth density,
+which removes the remaining ones and keeps the term of the selected zero.
+For each fixed integer $k\ge1$ one may instead use the block sums
+$S_k(j)=\sum_{j\le m<2^{1/k}j}(\gE m^k-\Phi(m^k))/m^{1+k/2}$,
+where $\Phi$ is defined in \eqref{eq:Phi}. For each $\tfrac12<\theta<1$,
+the criterion requires arbitrarily large integers $M$ for which the sum
+of $[S_k(j)]_+/j$ over $M\le j\le A_\theta^{1/k}M$ is
+$O_{k,\theta}(M^{k(\theta-1/2)})$ (Theorem~\ref{thm:signed-k}).
+
+The proof of Theorem~\ref{thm:intro-excursion} runs as follows. The Mellin transform
+$M_E(s)=\int_1^\infty E(X)X^{-s-1}\,dX$ is meromorphic in the
+plane, and its singularities in $\re s>0$ are simple poles at the zeros
+$\rho$ of the zeta function. Put $X=e^{t}$, and let
+$\sigma>2$ be real and $N$ a large integer. The integral of $E(e^{t})$
+against $e^{-\sigma t}t^{N}/N!$ is, up to sign, the $N$th Taylor
+coefficient of $M_E$ at the real centre $\sigma$, and the same weight
+multiplied by $e^{-i\omega t}$ gives the coefficient at the complex
+centre $\sigma+i\omega$. The weight
+\[
+ \frac{e^{-\sigma t}t^{N}}{N!}\,\bigl(1+\cos(\omega t-\phi)\bigr)
+\]
+is nonnegative, and for large $N$ it is concentrated where $t$ is close
+to a fixed multiple of $N$. If $\sigma$ is large and $N$ is a suitable
+multiple of $\log Y$, almost all of its mass lies in the interval
+$[\log Y,(1+\delta)\log Y]$, and the elementary estimate bounds the
+contribution of the rest. The integral of $E(e^{t})$
+against it is a combination of the two Taylor coefficients. If a zero
+lies to the right of the line $\re s=\beta$, the centre $\sigma+i\omega$
+can be chosen so that exactly one pole is nearest to it, and nearer
+than any pole is to $\sigma$. As $N\to\infty$ the contribution of this
+pole dominates the coefficient at $\sigma+i\omega$, while the
+coefficient at $\sigma$ is exponentially smaller, and the phase $\phi$,
+chosen for each $N$, makes the contribution of the pole positive. A bound $E(X)\le X^{\beta}$ throughout $[Y,Y^{1+\delta}]$
+would make the integral too small.
+
+\introhead{The arithmetic estimate}
+The arithmetic input is a one-sided bound of the same kind for a twisted form of $E$. Let $q_0$ be a
+positive multiple of $18480$ and $d\equiv q_0/2-1\pmod{q_0}$ a prime, and let $E_{q_0,d}(X)$ be the sum
+$\sum_{n\le X}\Lambda(n)(1-(n/d))(X/n-1)$ over $n\equiv1\pmod{q_0}$, less its main terms
+(Section~\ref{sec:twisted}). Its weights are nonnegative, and in $\re s>0$ the poles of its Mellin transform lie among the zeros
+of the Dirichlet $L$-functions $L(s,\psi)$ and $L(s,\psi\chi_d)$, where $\psi$ runs over the characters
+modulo $q_0$ and $\chi_d=(\cdot/d)$. For each such pair $(q_0,d)$ and every
+$\theta>\tfrac12$ we prove
+\begin{equation}\label{eq:W}
+ E_{q_0,d}(X)\le X^{\theta}\qquad\text{for all sufficiently large }X
+\end{equation}
+(Theorem~\ref{n:thm:onesided}), with the threshold allowed to depend on
+$q_0,d,\theta$. Part~I proves an excursion theorem for
+$E_{q_0,d}$ (Theorem~\ref{tw:thm:excursion}). It then chooses $d$ so that
+no twisted $L$-function vanishes in a given box and applies the excursion
+theorem to obtain the twisted criterion (Theorem~\ref{tw:thm:criterion}).
+Together with \eqref{eq:W}, this criterion gives Theorem~\ref{thm:RH} and the generalized
+Riemann hypothesis for Dirichlet $L$-functions (Theorem~\ref{n:thm:main}). The results of
+Sections~\ref{sec:prelim}--\ref{sec:nodes} do not depend on \eqref{eq:W}.
+
+\introhead{Reduction to prime powers}
+The untwisted sum $E$ also gives a criterion for the Riemann hypothesis.
+At fourth powers the needed upper bound for $E$ becomes a lower bound for a
+finite weighted sum over prime powers.
+Let $\{v\}$ denote the fractional part of $v$ and put, for an
+integer $N\ge1$,
+\begin{equation}\label{eq:Phi}
+ \Phi(N)=\sum_{n\le N}\Lambda(n)\bigl(1-\{N/n\}\bigr).
+\end{equation}
+The identity $\log N!=\sum_{n\le N}\Lambda(n)\lfloor N/n\rfloor$ gives
+$E(N)=\gE N-\Phi(N)+s_N$ with $1\le s_N\le1+\log N$
+(Lemma~\ref{lem:ramp-integer}), so that at an integer a bound for $E$
+from above is a bound for $\Phi$ from below. The prime-power sum in
+\eqref{eq:E} is convex in $X$. The curvature of the subtracted term
+$X\log X-(1+\gE)X$ bounds how far $E$ can exceed its endpoint values
+(Lemma~\ref{lem:interp}).
+Applied between consecutive fourth powers, these two facts and
+Theorem~\ref{thm:intro-excursion} give one half of the following
+theorem; the other half follows from the explicit formula
+(Lemma~\ref{lem:explicit}).
+
+\begin{theorem}\label{thm:intro-nodes}
+RH holds if and only if for every $\eta>0$ there are $C_\eta>0$ and
+arbitrarily large integers $M$ such that
+\begin{equation}\label{eq:intro-nodes}
+ \Phi(m^{4})\ge\gE\,m^{4}-C_\eta\,m^{2+4\eta}
+ \qquad\text{for all integers }M\le m\le\lceil M^{5/4}\rceil .
+\end{equation}
+\end{theorem}
+
+Under RH the condition holds for all large $M$ with $C_\eta=1$ (Corollary~\ref{cor:explicit-bounds}); so it
+follows from \eqref{eq:W} through Part~I. Section~\ref{sec:nodes} contains three
+refinements. First, the inequality \eqref{eq:intro-nodes} may fail for
+some $m$. Write $[v]_+=\max(v,0)$. Then RH holds if and only if for
+every $\varepsilon>0$ there are arbitrarily large $M$ for which the sum of
+$[\gE m^{4}-\Phi(m^{4})]_+/m^{3}$ over $M\le m\le\lceil M^{5/4}\rceil$
+is at most $M^{\varepsilon}$ (Theorem~\ref{thm:nodes-avg}). Moreover, for
+fixed $\kappa>0$, if for some $c>0$ and arbitrarily large $M$ at most
+$O(K^{1-c})$ integers $m$ in this range satisfy
+$\gE m^{4}-\Phi(m^{4})>m^{2+\kappa}$, with $K=\lceil M^{5/4}\rceil$,
+then every nontrivial zero has
+real part at most $\tfrac12+\tfrac\kappa4$ (Corollary~\ref{cor:density}).
+Secondly, with $\vartheta(t)=\sum_{p\le t}\log p$, the condition of
+Theorem~\ref{thm:intro-nodes} is equivalent to the bounds
+$\int_{m^{4}}^{\infty}(t-\vartheta(t))\,t^{-2}\,dt\le C_\eta\,m^{-2+4\eta}$
+for the same $m$ (Corollary~\ref{cor:psi-form}). Thirdly, only the
+primes in $(m^{2},m^{4}]$ matter: up to an error $O(m^{2})$, the
+quantity $\gE m^{4}-\Phi(m^{4})$ is the integral of $1-\{m^{4}/u\}$ over
+$m^{2}\le u\le m^{4}$ minus the sum of $(\log p)(1-\{m^{4}/p\})$ over
+the primes $m^{2}<p\le m^{4}$ (Corollary~\ref{cor:large-primes}).
+
+\introhead{Consequences}
+Given RH, the explicit formula yields sharp bounds. In
+Section~\ref{sec:consequences} we prove that
+\[
+ |E(X)-\log 2\pi|\le\bigl(2+\gE-\log4\pi\bigr)\sqrt X+\tfrac14X^{-2}
+ \qquad(X\ge2),
+\]
+that the constant $2+\gE-\log 4\pi=0.0461\ldots$ cannot be replaced by a
+smaller one, and that an explicit weighted sum of $\log p$ over the
+primes in $(x,2x]$ equals
+$(1-\tfrac1{\sqrt2})(\log2)\,x+O(\sqrt x)$. Under GRH the same method gives
+analogous bounds for primes in arithmetic progressions (Corollary~\ref{tw:cor:progression}).
+Under RH, for each $\delta>0$ and $0<\varepsilon<\tfrac12$, the function $E$
+takes values of both signs of size at least $X^{1/2-\varepsilon}$ in every
+interval $[Y,Y^{1+\delta}]$ with $Y$ sufficiently large
+(Theorem~\ref{tw:thm:windows}\textup{(a)}). Finally, GRH and the factorization of the Dedekind zeta
+function of an abelian field into Dirichlet $L$-functions give the Riemann hypothesis for $\zeta_K$ for every
+abelian number field $K$, and for its twists by Dirichlet characters composed with the norm
+(Theorems~\ref{ab:thm:RH} and~\ref{ab:thm:twistRH}). Section~\ref{sec:fields} extends the oscillation theorem and
+the criterion to the Dedekind zeta function of every number field (Theorem~\ref{fld:thm:excursion} and
+Corollary~\ref{fld:cor:criterion}). With the theorem of Axiom Math on totally real fields \cite{Axiom} and Brauer's
+induction theorem, it proves Theorem~\ref{fld:thm:artin}: if an Artin representation of the absolute Galois group of a
+totally real field maps all complex conjugations to the same scalar, its $L$-function has all its zeros and poles in the critical strip on $\re s=\tfrac12$ and none in
+$\re s>\tfrac12$ other than at $s=1$. For monomial representations this is GRH (Corollary~\ref{fld:cor:monomial}). Liu \cite[Theorem~1.2(a)]{LiuTRCM}
+proved earlier that every Artin $L$-function of a Galois extension $L/F$, over any number field $F$, with $L$ totally
+real or CM has no zeros and no poles off the critical line in the critical strip; this contains
+Theorem~\ref{fld:thm:artin} and Corollary~\ref{fld:cor:examples}. Heilbronn's positivity argument
+\cite{Heilbronn73}, in the form used in Liu's proof, shows that for an arbitrary finite Galois extension $L/F$ every
+zero or pole of an Artin $L$-function of $\operatorname{Gal}(L/F)$ off the critical line is a zero of $\zeta_L$
+(Lemma~\ref{fld:lem:heilbronn}). The oscillation theorem for $\zeta_L$ therefore detects all of them
+(Theorem~\ref{fld:thm:artinexcursion}), and the generalized Riemann hypothesis together with the off-line part of
+Artin's holomorphy conjecture, for all Artin $L$-functions, becomes equivalent to upper bounds for the single
+functions $E_L$ on intervals $[Y,Y^{1+\delta}]$, one for each Galois number field $L$
+(Corollaries~\ref{fld:cor:artincriterion} and~\ref{fld:cor:allartin}).
+
+\introhead{Organization of Part~I}
+Section~\ref{sec:prelim} collects the facts about $\zeta$ and the explicit formula for $E$.
+Section~\ref{sec:criterion} proves the oscillation theorem and the criteria, and Section~\ref{sec:nodes} the
+reduction to prime powers. Section~\ref{sec:twisted} proves the twisted criterion, including the choice of $d$.
+Section~\ref{sec:proof} deduces Theorem~\ref{n:thm:main} from the one-sided bound \eqref{eq:W}, and
+Section~\ref{sec:consequences} derives the consequences. Section~\ref{sec:fields} treats Dedekind zeta functions and
+Artin $L$-functions.
+
+\introhead{The one-sided bound}
+The bound \eqref{eq:W} is Theorem~6.1 of \cite{GRHvthreeb}, and Part~II of that paper proves it. Its principle is
+Chebyshev's: a nonzero object divisible by many prime powers must be large. Upper and lower bounds for
+the covolume of a twisted lattice of automorphic forms on a unitary group have the same main term,
+which cancels; what remains is a weighted sum of prime-sum remainders, expressed through $E_{q_0,d}$,
+and the prime number theorem in progressions at the larger scale gives \eqref{eq:W}. In \cite{GRHvthreeb}
+the bound from above comes from Theorems~A and~B (Theorems~9.19 and~9.20 there), the bound from below is Theorem~C
+(Theorem~9.21), and the main inequality is Theorem~9.22. We cite the bound from there;
+Appendix~\ref{app:lean} records its formal statement.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Classical facts}
+We use the following standard properties of the zeta function, with
+references to Titchmarsh \cite{T}. The function $\zeta$ is regular in
+the plane except for a simple pole at $s=1$ \cite[Theorem~2.1]{T}, and
+\begin{equation}\label{eq:laurent}
+ \zeta(s)=\frac1{s-1}+\gE+O(|s-1|)\qquad(s\to1)
+\end{equation}
+\cite[(2.1.16)]{T}. For $\re s>1$ it is given by the Euler product, so
+it has no zeros there, and
+$-\zeta'(s)/\zeta(s)=\sum_{n\ge1}\Lambda(n)n^{-s}$
+\cite[(1.1.2), (1.1.8)]{T}. Its zeros in $\re s<0$ are simple zeros at
+$-2,-4,\ldots$. The remaining zeros, the \emph{nontrivial zeros}, lie in
+the strip $0\le\re s\le1$; there are infinitely many of them, and the
+set of nontrivial zeros, with multiplicities, is invariant under complex
+conjugation and, by the functional equation, under $\rho\mapsto1-\rho$
+\cite[Section~2.12]{T}. None of them lies on the line $\re s=1$
+\cite[Sections~3.1--3.2]{T}. Throughout, sums over $\rho$ run over the
+nontrivial zeros counted with multiplicity. We have
+$\sum_\rho|\rho|^{-2}<\infty$ \cite[Section~2.12]{T}, and
+\begin{equation}\label{eq:hadamard}
+ \frac{\zeta'(s)}{\zeta(s)}=\log2\pi-1-\frac{\gE}2-\frac1{s-1}
+   -\frac12\,\frac{\Gamma'}{\Gamma}\Bigl(\frac s2+1\Bigr)
+   +\sum_\rho\Bigl(\frac1{s-\rho}+\frac1\rho\Bigr)
+\end{equation}
+\cite[(2.12.7), (2.12.8)]{T}, where the series converges absolutely for
+every $s$ that is not a zero. The displayed equality is an identity of meromorphic functions. We write
+\[
+ B=\sup_\rho\re\rho .
+\]
+By the symmetry $\rho\mapsto1-\rho$ we have $\tfrac12\le B\le1$, and RH is
+the statement $B=\tfrac12$.
+
+\begin{lemma}\label{lem:no-real}
+The zeta function has no zero on the real interval $(0,1)$.
+\end{lemma}
+\begin{proof}
+For $\re s>1$ we have
+$(1-2^{1-s})\zeta(s)=\sum_{k\ge1}\bigl((2k-1)^{-s}-(2k)^{-s}\bigr)$. The
+$k$th term equals $s\int_{2k-1}^{2k}x^{-s-1}\,dx$, which is
+$O(|s|\,k^{-\re s-1})$, so the series converges locally uniformly in
+$\re s>0$ and the identity persists there. For real $0<s<1$ every term
+is positive and $1-2^{1-s}<0$. Hence $\zeta(s)<0$.
+\end{proof}
+
+We also use the series
+\begin{equation}\label{eq:digamma}
+ \frac{\Gamma'}{\Gamma}(z+1)=-\gE+\sum_{k\ge1}\Bigl(\frac1k-\frac1{k+z}\Bigr),
+\end{equation}
+which follows by logarithmic differentiation from the product
+$1/\Gamma(z)=z\,e^{\gE z}\prod_{k\ge1}(1+z/k)e^{-z/k}$
+\cite[Section~12.1]{WW} and the relation $\Gamma(z+1)=z\,\Gamma(z)$, and
+Chebyshev's bound in the following form.
+
+\begin{lemma}\label{lem:cheb}
+For $u\ge1$ we have $\vartheta(u)\le3u$ and
+$0\le\psi(u)-\vartheta(u)\le c_1\sqrt u$, with an absolute constant
+$c_1$.
+\end{lemma}
+\begin{proof}
+For an integer $v\ge1$ every prime in $(v,2v]$ divides
+$\binom{2v}{v}\le4^{v}$, so $\vartheta(2v)-\vartheta(v)\le2v\log2$.
+Summing over $v=1,2,4,\ldots,2^{k-1}$ gives
+$\vartheta(2^{k})\le2^{k+1}\log2$. If $2^{k-1}\le u<2^{k}$ then
+$\vartheta(u)\le2^{k+1}\log2\le4u\log2<3u$. Next
+$\psi(u)-\vartheta(u)=\sum_{j\ge2}\vartheta(u^{1/j})$, and the terms with
+$u^{1/j}<2$ vanish, so there are at most $\log u/\log2$ nonzero terms
+and the sum is at most $3\sqrt u+3u^{1/3}\log u/\log2$.
+\end{proof}
+
+\subsection{The Mellin transform of \texorpdfstring{$E$}{E}}
+For $n\le X$ we have $0\le X/n-1\le X/n$ and
+$\Lambda(n)\le\log n\le\log X$, so
+\[
+ 0\le\sum_{n\le X}\Lambda(n)\Bigl(\frac Xn-1\Bigr)
+   \le X\log X\sum_{n\le X}\frac1n\le X\log X\,(1+\log X).
+\]
+Hence there is an absolute constant $C_{\rm triv}$ with
+\begin{equation}\label{eq:trivial}
+ |E(X)|\le2X(1+\log X)^{2}\le C_{\rm triv}X^{2}\qquad(X\ge1).
+\end{equation}
+
+\begin{lemma}\label{lem:mellin}
+For $\re s>1$ put $M_E(s)=\int_1^\infty E(X)X^{-s-1}\,dX$; the
+integral converges absolutely by \eqref{eq:trivial}. Then
+\begin{equation}\label{eq:mellin}
+ s(s-1)\,M_E(s)=-\frac{\zeta'}{\zeta}(s)-\frac{s}{s-1}+(1+\gE)s .
+\end{equation}
+Consequently $M_E$ extends to a meromorphic function in the plane. In
+the half-plane $\re s>0$ its only singularities are simple poles at the
+zeros of $\zeta$; at a zero $\rho$ of multiplicity $m$ the residue is
+$m/(\rho(1-\rho))\ne0$. None of these poles is real, and all of them have
+real part at most $1$.
+\end{lemma}
+\begin{proof}
+Let $\re s>1$. For $n\ge1$,
+\[
+ \int_n^\infty\Bigl(\frac Xn-1\Bigr)X^{-s-1}\,dX
+   =n^{-s}\Bigl(\frac1{s-1}-\frac1s\Bigr)=\frac{n^{-s}}{s(s-1)} .
+\]
+The terms $\Lambda(n)(X/n-1)$ are nonnegative and
+$\sum_n\Lambda(n)n^{-\re s}<\infty$, so the sum over $n$ may be
+integrated term by term, and it contributes
+$-\zeta'(s)/\bigl(\zeta(s)s(s-1)\bigr)$. Also
+$\int_1^\infty X\log X\cdot X^{-s-1}\,dX=(s-1)^{-2}$ and
+$\int_1^\infty X\cdot X^{-s-1}\,dX=(s-1)^{-1}$. Multiplying by $s(s-1)$
+gives \eqref{eq:mellin}.
+
+The right side of \eqref{eq:mellin} is meromorphic in the plane, with
+simple poles at the zeros of $\zeta$ and possibly at $s=1$. By
+\eqref{eq:laurent}, $-\zeta'(s)/\zeta(s)=(s-1)^{-1}-\gE+O(|s-1|)$, so
+near $s=1$ the right side equals
+\[
+ \frac1{s-1}-\gE-1-\frac1{s-1}+(1+\gE)+O(|s-1|)=O(|s-1|).
+\]
+Thus the right side vanishes at $s=1$ and $M_E$ is regular there. Let
+$\re s>0$ and $s\ne1$. Then $s(s-1)\ne0$, so $M_E$ is regular at $s$
+unless $s$ is a zero of $\zeta$. At a zero $\rho$ of multiplicity $m$ in
+this half-plane the function $-\zeta'/\zeta$ has a simple pole with
+residue $-m$, so $M_E$ has a simple pole with residue
+$-m/(\rho(\rho-1))$. The zeros have real part at most $1$. None is real:
+there is no zero on $(0,1)$ by Lemma~\ref{lem:no-real}, the point $1$ is
+a pole of $\zeta$, and there is no zero with real part greater than $1$.
+\end{proof}
+
+With $X=e^{t}$ the definition reads
+\begin{equation}\label{eq:laplace}
+ M_E(s)=\int_0^\infty E(e^{t})\,e^{-st}\,dt ,
+\end{equation}
+and by \eqref{eq:trivial} this integral converges absolutely for
+$\re s>1$.
+
+\subsection{The explicit formula}
+\begin{lemma}[Explicit formula]\label{lem:explicit}
+For every $X\ge1$,
+\begin{equation}\label{eq:explicit}
+ E(X)=\log 2\pi+\sum_{\rho}\frac{X^{\rho}}{\rho(1-\rho)}
+       -\sum_{k\ge1}\frac{X^{-2k}}{2k(2k+1)} ,
+\end{equation}
+where $\sum_\rho|\rho(1-\rho)|^{-1}<\infty$. Moreover
+\begin{equation}\label{eq:sum-rho}
+ \sum_\rho\frac1{\rho(1-\rho)}=2+\gE-\log4\pi .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Since $1-\rho$ runs over the nontrivial zeros when $\rho$ does, the
+Cauchy--Schwarz inequality gives
+$\sum_\rho|\rho(1-\rho)|^{-1}\le\sum_\rho|\rho|^{-2}<\infty$.
+
+By \eqref{eq:digamma} with $z=s/2$,
+\[
+ \frac12\,\frac{\Gamma'}{\Gamma}\Bigl(\frac s2+1\Bigr)
+  =-\frac{\gE}2+\sum_{k\ge1}\Bigl(\frac1{2k}-\frac1{s+2k}\Bigr)
+  =-\frac{\gE}2+\sum_{k\ge1}\frac{s}{2k(s+2k)} .
+\]
+Insert this in \eqref{eq:hadamard} and use
+$1/(s-\rho)+1/\rho=s/(\rho(s-\rho))$:
+\[
+ -\frac{\zeta'}{\zeta}(s)=1-\log2\pi+\frac1{s-1}
+   +\sum_{k\ge1}\frac{s}{2k(s+2k)}-\sum_\rho\frac{s}{\rho(s-\rho)} .
+\]
+Since $s/(s-1)=1+1/(s-1)$, the right side of \eqref{eq:mellin} is
+\[
+ -\log2\pi+(1+\gE)s+\sum_{k\ge1}\frac{s}{2k(s+2k)}
+   -\sum_\rho\frac{s}{\rho(s-\rho)} .
+\]
+Divide by $s(s-1)$ and use the partial fractions
+\[
+ \frac{-\log2\pi+(1+\gE)s}{s(s-1)}=\frac{\log2\pi}{s}+\frac{1+\gE-\log2\pi}{s-1},
+\]
+\[
+ \frac1{(s+2k)(s-1)}=\frac1{2k+1}\Bigl(\frac1{s-1}-\frac1{s+2k}\Bigr),
+ \qquad
+ \frac{-1}{(s-\rho)(s-1)}=\frac1{1-\rho}\Bigl(\frac1{s-\rho}-\frac1{s-1}\Bigr).
+\]
+The series $\sum_k1/(2k(2k+1))$ and $\sum_\rho1/(\rho(1-\rho))$ converge
+absolutely, so the terms in $1/(s-1)$ may be collected, and
+\begin{equation}\label{eq:ME-pf}
+ M_E(s)=\frac{\log2\pi}{s}+\sum_\rho\frac1{\rho(1-\rho)}\,\frac1{s-\rho}
+   -\sum_{k\ge1}\frac1{2k(2k+1)}\,\frac1{s+2k}+\frac{c}{s-1},
+\end{equation}
+\[
+ c=1+\gE-\log2\pi+\sum_{k\ge1}\frac1{2k(2k+1)}-\sum_\rho\frac1{\rho(1-\rho)} .
+\]
+By Lemma~\ref{lem:mellin} the function $M_E$ is regular at $s=1$.
+On a sufficiently small closed disc about $1$, every denominator
+$s-\rho$ and $s+2k$ is bounded away from zero by a common positive constant,
+because the zeros are discrete and none equals $1$. The absolute summability
+of the coefficients in \eqref{eq:ME-pf} makes both series holomorphic near $1$.
+Hence $c=0$. Since
+$\sum_{k\ge1}1/(2k(2k+1))=\sum_{k\ge1}\bigl(1/(2k)-1/(2k+1)\bigr)=1-\log2$,
+this is \eqref{eq:sum-rho}.
+
+Let $G(t)$ denote the right side of \eqref{eq:explicit} with
+$X=e^{t}$, $t\ge0$. Both series converge absolutely and uniformly on
+bounded sets, because $|e^{\rho t}|\le e^{t}$, so $G$ is continuous and
+$|G(t)|\le C e^{t}$. For $\re s>2$ the Laplace transform of $G$ may be
+computed term by term, and by \eqref{eq:ME-pf} with $c=0$ it equals
+$M_E(s)$. By \eqref{eq:laplace} the function $h(t)=E(e^{t})-G(t)$ therefore
+satisfies $\int_0^\infty h(t)e^{-st}\,dt=0$ for $\re s>2$. It is
+continuous, and $|h(t)|\le C'e^{2t}$ by \eqref{eq:trivial}. Put
+$\varphi(u)=u^{3}h(-\log u)$ for $0<u\le1$ and $\varphi(0)=0$. Then
+$\varphi$ is continuous on $[0,1]$, because $|\varphi(u)|\le C'u$, and
+the substitution $u=e^{-t}$ gives
+\[
+ \int_0^{1}\varphi(u)\,u^{n}\,du=\int_0^\infty h(t)\,e^{-(n+4)t}\,dt=0
+ \qquad(n=0,1,2,\ldots).
+\]
+By the Weierstrass approximation theorem there are polynomials $p_j$
+with $p_j\to\varphi$ uniformly on $[0,1]$, so
+$\int_0^{1}\varphi^{2}=\lim_j\int_0^{1}\varphi\,p_j=0$. Hence
+$\varphi=0$, that is, $E(e^{t})=G(t)$ for all $t\ge0$.
+\end{proof}
+
+\begin{corollary}\label{cor:explicit-bounds}
+There is a constant $C_1$ such that $|E(X)|\le C_1X^{B}$ for all
+$X\ge1$. In particular, if RH holds then
+$|E(X)|\le C_1\sqrt X$. Moreover $E(X)/X\to0$ as $X\to\infty$.
+\end{corollary}
+\begin{proof}
+In \eqref{eq:explicit} we have $|X^{\rho}|\le X^{B}$, the second series
+is at most $\sum_k1/(2k(2k+1))<1$, and $X^{B}\ge1$. This gives the
+bound. For the limit, divide \eqref{eq:explicit} by $X$. The terms
+which do not involve the zeros are $O(1/X)$. Each term
+$X^{\rho-1}/(\rho(1-\rho))$ tends to $0$ because $\re\rho<1$, and it is
+at most $|\rho(1-\rho)|^{-1}$ in absolute value, so the sum over $\rho$
+tends to $0$ by dominated convergence.
+\end{proof}
+
+\section{Excursions of \texorpdfstring{$E$}{E} above \texorpdfstring{$X^{\beta}$}{X\textasciicircum beta}}\label{sec:criterion}
+
+Throughout this section $\sigma>2$ is a real number, to be chosen in the proof of
+Theorem~\ref{thm:excursion}. For an integer $N\ge0$ put
+\[
+ K_N(t)=\frac{e^{-\sigma t}\,t^{N}}{N!}\qquad(t\ge0).
+\]
+For real $b<\sigma$,
+\begin{equation}\label{eq:mass}
+ \int_0^\infty e^{bt}K_N(t)\,dt=(\sigma-b)^{-N-1}.
+\end{equation}
+For a complex number $w$ with $\re w=\sigma$ put
+\[
+ D_N(w)=\int_0^\infty E(e^{t})\,e^{-wt}\,\frac{t^{N}}{N!}\,dt .
+\]
+By \eqref{eq:trivial} and \eqref{eq:mass} the integral converges
+absolutely. Differentiating \eqref{eq:laplace} $N$ times under the
+integral sign gives
+\begin{equation}\label{eq:taylor}
+ D_N(w)=\frac{(-1)^{N}}{N!}\,M_E^{(N)}(w).
+\end{equation}
+
+\begin{lemma}\label{lem:pole}
+Let $\tfrac12\le\beta<1$ and suppose that $\zeta$ has a zero with real
+part greater than $\beta$. Put $Q=\sigma-\beta$. There are a real number
+$\omega$, numbers $0<d<Q$ and $c>0$, an integer $N_0$, and for each $N$ a
+real number $\phi_N$, such that
+\[
+ J_N:=\int_0^\infty E(e^{t})\,K_N(t)\bigl(1+\cos(\omega t-\phi_N)\bigr)\,dt
+ \ \ge\ c\,d^{-N-1}\qquad(N\ge N_0).
+\]
+\end{lemma}
+\begin{proof}
+Let $\mathcal P$ be the set of zeros of $\zeta$ with real part greater
+than $\beta$. It is nonempty, every bounded set contains only finitely
+many of its points, and its points have real part at most $1<\sigma$ and
+are not real (Lemma~\ref{lem:mellin}). By the same lemma every
+singularity of $M_E$ outside $\mathcal P$ has real part at most $\beta$,
+so its distance from any point of the line $\re s=\sigma$ is at
+least $Q$.
+
+Let $d_0$ be the distance from $\sigma$ to $\mathcal P$, attained at a
+point $\rho_0\in\mathcal P$. Since $\rho_0$ is not real,
+$d_1:=\sigma-\re\rho_0<|\sigma-\rho_0|=d_0$, and $d_1<Q$ because
+$\re\rho_0>\beta$. The point $\sigma+i\im\rho_0$ is at distance $d_1$
+from $\rho_0$. The function
+$y\mapsto\operatorname{dist}(\sigma+iy,\mathcal P)$ is continuous, so
+there is a bounded open interval $I$ containing $\im\rho_0$ on which it
+is less than $\min(d_0,Q)$. Only finitely many points of $\mathcal P$ lie within
+distance $Q$ of the segment $\{\sigma+iy:y\in I\}$. For two distinct
+such points $\rho=b+i\tau$ and $\rho'=b'+i\tau'$, the equation
+$|\sigma+iy-\rho|=|\sigma+iy-\rho'|$ reads
+\[
+ 2(\tau'-\tau)\,y=(\sigma-b')^{2}-(\sigma-b)^{2}+\tau'^{2}-\tau^{2}.
+\]
+If $\tau\ne\tau'$ it has one solution $y$. If $\tau=\tau'$ then $b\ne b'$, and
+since $b,b'<\sigma$ the right side is not zero, so there is no solution.
+Thus only finitely many $y\in I$ are equidistant from two of these
+points. For every $y\in I$ the points of $\mathcal P$ nearest to
+$\sigma+iy$ are among them, since their distance is less than $Q$. Hence
+we can choose $y_0\in I$ such that exactly one point
+$\rho_1\in\mathcal P$ is nearest to $z:=\sigma+iy_0$. Put
+$d=|z-\rho_1|$; then $0<d<\min(d_0,Q)$. Every singularity of $M_E$ other
+than $\rho_1$ has distance greater than $d$ from $z$, and only finitely
+many have distance less than $Q$, so there is $R_1>d$ such that
+\[
+ g(s)=M_E(s)-\frac{a}{s-\rho_1}
+\]
+is holomorphic in the disc $|s-z|<R_1$, where $a\ne0$ is the residue of
+$M_E$ at $\rho_1$. Also $M_E$ is holomorphic in the disc
+$|s-\sigma|<\min(d_0,Q)$. Fix $R$ with $d<R<\min(R_1,d_0,Q)$.
+
+By Cauchy's inequalities there is a constant $C$ with
+$|g^{(N)}(z)|/N!\le CR^{-N}$ and $|M_E^{(N)}(\sigma)|/N!\le CR^{-N}$ for
+all $N$. Since the $N$th derivative of $a/(s-\rho_1)$ at $z$ is
+$(-1)^{N}N!\,a/(z-\rho_1)^{N+1}$, the identity \eqref{eq:taylor} gives
+\[
+ D_N(z)=\frac{a}{(z-\rho_1)^{N+1}}+r_N,\qquad
+ |r_N|\le CR^{-N},\qquad |D_N(\sigma)|\le CR^{-N}.
+\]
+Put $\omega=y_0$ and choose $\phi_N$ real with
+$e^{i\phi_N}a/(z-\rho_1)^{N+1}=|a|\,d^{-N-1}$. Since $E$ and $K_N$ are
+real and $e^{-zt}=e^{-\sigma t}e^{-i\omega t}$,
+\[
+ \re\bigl(e^{i\phi_N}D_N(z)\bigr)
+   =\int_0^\infty E(e^{t})K_N(t)\cos(\omega t-\phi_N)\,dt ,
+\]
+and therefore
+\[
+ J_N=D_N(\sigma)+\re\bigl(e^{i\phi_N}D_N(z)\bigr)
+    \ge|a|\,d^{-N-1}-2CR^{-N}.
+\]
+Because $R>d$, the right side is at least $\tfrac12|a|\,d^{-N-1}$ for all
+large $N$.
+\end{proof}
+
+\begin{lemma}\label{lem:local}
+Let $0<\delta\le1$ and $\tfrac12\le\beta\le1$, and suppose that
+$Q=\sigma-\beta$ satisfies $(2-\beta)/Q\le\delta^{2}/512$. Let $T\ge1$
+and $N=\lfloor(1+\delta/2)QT\rfloor$. Then
+\[
+ \int_{[0,\infty)\setminus[T,(1+\delta)T]}e^{2t}K_N(t)\,dt
+   \le4\,Q^{-N-1}e^{-\delta^{2}QT/32}.
+\]
+\end{lemma}
+\begin{proof}
+Put $a=(2-\beta)/Q$, $c=\delta/8$, $v=cQ$ and $\lambda=1+\delta/2$, so
+that $\sigma-2=Q(1-a)$, $0<a\le c$, $\lambda\le\tfrac32$ and
+$\lambda QT\le N+1\le\lambda QT+1$. On $[0,T]$ we have
+$1\le e^{v(T-t)}$, and on $[(1+\delta)T,\infty)$ we have
+$1\le e^{v(t-(1+\delta)T)}$. By \eqref{eq:mass} the integral in question
+is at most
+\[
+ e^{vT}\bigl(Q(1-a+c)\bigr)^{-N-1}
+   +e^{-(1+\delta)vT}\bigl(Q(1-a-c)\bigr)^{-N-1}.
+\]
+For the first term, $\log(1+y)\ge y-y^{2}/2$ with $y=c-a\in[0,c]$ gives
+\[
+ cQT-(N+1)\log(1+c-a)\le QT\bigl(c-\lambda(c-a)+\tfrac12\lambda c^{2}\bigr)
+   =QT\bigl(-\tfrac{\delta^{2}}{16}+\lambda\bigl(a+\tfrac{\delta^{2}}{128}\bigr)\bigr),
+\]
+and $\lambda(a+\delta^{2}/128)\le\tfrac32\cdot\tfrac{5\delta^{2}}{512}
+<\tfrac{\delta^{2}}{32}$. For the second term put $b=a+c$, so that
+$b\le65\delta/512<\tfrac12$. Since $-\log(1-b)\le b+b^{2}$ for
+$0\le b\le\tfrac12$ and $b+b^{2}\le1$,
+\[
+ -(1+\delta)cQT-(N+1)\log(1-b)
+   \le1+QT\bigl(-(1+\delta)c+\lambda(b+b^{2})\bigr)
+   =1+QT\bigl(-\tfrac{\delta^{2}}{16}+\lambda(a+b^{2})\bigr),
+\]
+and
+$\lambda(a+b^{2})\le\tfrac32\bigl(\tfrac1{512}+\tfrac{65^{2}}{512^{2}}\bigr)\delta^{2}
+<\tfrac{\delta^{2}}{32}$. So the two terms are at most
+$Q^{-N-1}e^{-\delta^{2}QT/32}$ and $e\,Q^{-N-1}e^{-\delta^{2}QT/32}$.
+\end{proof}
+
+\begin{theorem}\label{thm:excursion}
+Let $\tfrac12\le\beta<1$ and $\delta>0$, and suppose that $\zeta$ has a
+zero with real part greater than $\beta$. Then there is $T_0$ such that
+for every $T\ge T_0$ there is $t\in[T,(1+\delta)T]$ with
+$E(e^{t})>e^{\beta t}$.
+\end{theorem}
+\begin{proof}
+We may assume $\delta\le1$. Choose $\sigma>2$ so large that
+$Q=\sigma-\beta$ satisfies $(2-\beta)/Q\le\delta^{2}/512$, and let
+$\omega$, $d$, $c$, $N_0$ and $\phi_N$ be as in Lemma~\ref{lem:pole}.
+Let $T\ge1$, put $N=\lfloor(1+\delta/2)QT\rfloor$, and suppose that
+$E(e^{t})\le e^{\beta t}$ for all $t\in[T,(1+\delta)T]$. The factor
+$1+\cos(\omega t-\phi_N)$ lies between $0$ and $2$. On the interval
+$[T,(1+\delta)T]$ the integrand of $J_N$ is therefore at most
+$2e^{\beta t}K_N(t)$, and by \eqref{eq:mass} this part of $J_N$ is at
+most $2Q^{-N-1}$. Outside the interval the integrand is at most
+$2C_{\rm triv}e^{2t}K_N(t)$ in absolute value by \eqref{eq:trivial}, and by
+Lemma~\ref{lem:local} this part is at most $8C_{\rm triv}Q^{-N-1}$. Hence
+$J_N\le(2+8C_{\rm triv})\,Q^{-N-1}$. If $N\ge N_0$, Lemma~\ref{lem:pole} gives
+\[
+ c\,(Q/d)^{N+1}\le2+8C_{\rm triv} .
+\]
+Since $Q>d$ and $N\to\infty$ as $T\to\infty$, this fails for all large
+$T$.
+\end{proof}
+
+Theorem~\ref{thm:intro-excursion} is Theorem~\ref{thm:excursion} with
+$Y=e^{T}$.
+
+\begin{corollary}[Criterion]\label{cor:criterion}
+Fix $\delta>0$. RH holds if and only if for every
+$\theta>\tfrac12$ there are $C_\theta$ and arbitrarily large $Y$ such
+that $E(X)\le C_\theta X^{\theta}$ for all $Y\le X\le Y^{1+\delta}$.
+\end{corollary}
+\begin{proof}
+Suppose the condition holds and some nontrivial zero $\rho$ has real
+part greater than $\tfrac12$. Choose $\theta$ and $\beta$ with
+$\tfrac12<\theta<\beta<\re\rho$; then $\beta<1$. For the numbers $Y$ given by the
+condition and $T=\log Y$ we have
+$E(e^{t})\le C_\theta e^{\theta t}\le e^{\beta t}$ on $[T,(1+\delta)T]$
+as soon as $e^{(\beta-\theta)T}\ge C_\theta$. This contradicts
+Theorem~\ref{thm:excursion} when $Y$ is large. Hence no nontrivial zero
+has real part greater than $\tfrac12$, and by the symmetry
+$\rho\mapsto1-\rho$ of the nontrivial zeros none has real part less
+than $\tfrac12$.
+Conversely, if RH holds then $E(X)\le C_1\sqrt X$
+for all $X\ge1$ by Corollary~\ref{cor:explicit-bounds}.
+\end{proof}
+
+Together with the explicit formula, Theorem~\ref{thm:excursion} gives
+the following formula for $B$. Recall that $[v]_+=\max(v,0)$.
+
+\begin{corollary}\label{cor:limit}
+For every fixed $\delta>0$,
+\[
+ \lim_{T\to\infty}\ \max_{T\le t\le(1+\delta)T}
+   \frac1t\log\bigl(1+e^{-t/2}[E(e^{t})]_+\bigr)=B-\tfrac12 .
+\]
+\end{corollary}
+\begin{proof}
+By Corollary~\ref{cor:explicit-bounds} the quantity under the maximum is
+at most $t^{-1}\log\bigl(1+C_1e^{(B-1/2)t}\bigr)$, which tends to
+$B-\tfrac12$. It is nonnegative, which settles the case $B=\tfrac12$. If
+$B>\tfrac12$ and $\tfrac12\le\beta<B$, Theorem~\ref{thm:excursion} gives,
+for all large $T$, a point $t$ of the interval at which the quantity is
+at least $t^{-1}\log\bigl(1+e^{(\beta-1/2)t}\bigr)\ge\beta-\tfrac12$.
+\end{proof}
+
+\begin{remark}\label{rem:KP}
+The theorem of Kaczorowski and Pintz \cite[pp.~441--442, (1.7)--(1.8)]{KP} applies in
+particular to a real function $f$ on $(0,\infty)$ whose Mellin transform
+$F(s)=\int_0^\infty f(x)x^{-s-1}\,dx$ converges absolutely in some
+half-plane and continues to a meromorphic function in a half-plane
+$\re s>\Theta-c_{\rm strip}$, $c_{\rm strip}>0$, which is regular for $\re s>\Theta$ but in
+no larger half-plane and whose poles in $\re s>\Theta-c_{\rm strip}$ are nonreal;
+their hypotheses allow more general singularities. It asserts that for
+every $\varepsilon>0$ and every $Y>Y_0(\varepsilon)$ the interval
+$[Y^{1-\varepsilon},Y]$ contains a change of sign of $f$, combined with
+an oscillation of size $x^{\Theta-\varepsilon}$. Suppose $B>\tfrac12$,
+and let $f=E$ on $[1,\infty)$ and $f=0$ on $(0,1)$, so that $F=M_E$. By
+Lemma~\ref{lem:mellin} the hypotheses hold with $\Theta=B$ and
+$c_{\rm strip}=B-\tfrac12$. Their theorem therefore gives a point $X$ with
+$E(X)\ge X^{B-\varepsilon}$ in every interval $[Y^{1-\varepsilon},Y]$
+with $Y$ sufficiently large. Since $[Y^{(1+\delta)(1-\varepsilon)},Y^{1+\delta}]$
+is contained in $[Y,Y^{1+\delta}]$ when
+$\varepsilon\le\delta/(1+\delta)$, this gives another proof of
+Theorem~\ref{thm:intro-excursion}: if a zero has real part greater than
+$\beta$, then $B>\beta$, and for $0<\varepsilon\le\delta/(1+\delta)$ with
+$B-\varepsilon>\beta$ every interval $[Y,Y^{1+\delta}]$ with $Y$ large
+contains a point $X$ with $E(X)\ge X^{B-\varepsilon}>X^{\beta}$. In
+particular the condition of Corollary~\ref{cor:criterion} implies RH: if the
+condition holds and $B>\tfrac12$, take $0<\varepsilon\le\delta/(1+\delta)$
+and $\theta$ with $\tfrac12<\theta<B-\varepsilon$; then for all large $Y$
+some $X\in[Y,Y^{1+\delta}]$ has $E(X)\ge X^{B-\varepsilon}>C_\theta X^{\theta}$,
+contrary to the condition.
+\end{remark}
+
+\medskip
+The intervals in Corollary~\ref{cor:criterion} may be taken of bounded
+ratio. For $\tfrac12<\alpha<1$ put
+\[
+ M_\alpha=\sum_{\re\rho\ge\alpha}\frac1{|\im\rho|},
+ \qquad A_\alpha=\exp\bigl(1+3\pi M_\alpha\bigr),
+\]
+the sum running over the nontrivial zeros with real part at least
+$\alpha$, counted with multiplicity; no such zero is real, by
+Lemma~\ref{lem:no-real}. Write $N(\alpha,R)$ for the number of these zeros
+with $0<\im\rho\le R$. Choose $\tfrac12<\alpha'<\alpha$. Ingham's
+density theorem \cite[Theorem~9.19(B)]{T}, applied at $\alpha'$,
+gives $N(\alpha,R)\ll_{\alpha'}R^{3(1-\alpha')/(2-\alpha')}\log^5 R$
+for $R\ge2$. The exponent is less than one. Also $N(\alpha,R)=0$ for
+small $R$ since the zeros are discrete and none is real. Thus the sum
+converges by $M_\alpha=2\int_{0}^{\infty}R^{-1}\,dN(\alpha,R)=
+2\int_0^\infty N(\alpha,R)R^{-2}\,dR$.
+
+\begin{theorem}\label{thm:fixed-ratio}
+Let $\tfrac12<\alpha<1$, and let $\rho_0=\beta+i\gamma_0$ be a zero of
+the zeta function with $\beta>\alpha$. There is $c>0$ such that for
+all sufficiently large $Y$
+\[
+ \int_Y^{A_\alpha Y}[E(X)]_+\,\frac{dX}{X}\ge cY^{\beta}
+ \qquad\text{and}\qquad
+ \int_Y^{A_\alpha Y}[-E(X)]_+\,\frac{dX}{X}\ge cY^{\beta}.
+\]
+\end{theorem}
+
+\begin{proof}
+Since $E$ is real and the zeros are symmetric under complex conjugation,
+we may assume $\gamma_0>0$. Let $\mathcal R_\alpha$ be the set of
+nontrivial zeros with real part at least $\alpha$. For a complex number
+$z$ with $\im z\ne0$ put $d_z=\pi/|\im z|$ and let $\nu_z$ be the
+probability measure
+\[
+ \nu_z=\frac{e^{d_z\re z}\,\delta_0+\delta_{d_z}}{1+e^{d_z\re z}} .
+\]
+Its exponential moment $\hat\nu_z(w)=\int e^{wu}\,d\nu_z(u)$ vanishes at
+$w=z$, because $e^{d_zz}=-e^{d_z\re z}$, and
+$|\hat\nu_z(w)-1|\le d_z|w|e^{d_z|w|}$ for every $w$.
+
+Let $\mathcal L$ be the set of the numbers $\rho-\beta$ with
+$\rho\in\mathcal R_\alpha$ together with the numbers $\rho-\rho_0$ with
+$\rho\in\mathcal R_\alpha$ and $|\im\rho-\gamma_0|>\gamma_0$. Every
+element of $\mathcal L$ has nonzero imaginary part, and since
+$|\im\rho|<2|\im\rho-\gamma_0|$ in the second case,
+$\sum_{z\in\mathcal L}d_z\le\pi M_\alpha+2\pi M_\alpha=3\pi M_\alpha$.
+For $z\in\mathcal L$ take independent random variables $U_z$ with
+laws $\nu_z$ and let $\nu$ be the law of $\sum_{z\in\mathcal L}U_z$.
+This sum is defined for finite or countable $\mathcal L$, since
+$0\le U_z\le d_z$ and $\sum_{z\in\mathcal L}d_z<\infty$. It is a probability measure on $[0,3\pi M_\alpha]$, and by
+dominated convergence and independence
+$\hat\nu(w)=\prod_{z\in\mathcal L}\hat\nu_z(w)$, the product converging absolutely
+by the bound above. Hence $\hat\nu$ vanishes on $\mathcal L$, and
+$\hat\nu(0)=1$.
+
+The set $\mathcal Z$ of the numbers $\rho-\rho_0$ with
+$\rho\in\mathcal R_\alpha$, $\rho\ne\rho_0$ and
+$|\im\rho-\gamma_0|\le\gamma_0$ is finite and does not contain $0$. Put
+$P(w)=\prod_{z\in\mathcal Z}(1-w/z)$. Let $b_0$ be a smooth probability
+density supported in $[\frac14,\frac34]$ and $g=P(-d/du)\,b_0$. By
+integration by parts $\hat g(w)=\int e^{wu}g(u)\,du=P(w)\hat b_0(w)$,
+so $\hat g$ vanishes on $\mathcal Z$ and $\hat g(0)=1$. Let $b$ be a
+continuous probability density on $[0,1]$ which is positive on
+$[\frac14,\frac34]$, and choose $C\ge1$ with $|g|\le Cb$. The functions
+$p=\nu*b$ and $q=\nu*g$ are supported in $[0,L]$ with
+$L=1+3\pi M_\alpha=\log A_\alpha$; $p$ is a bounded probability density,
+$|q|\le\nu*|g|\le Cp$, $\hat p=\hat\nu\hat b$ and $\hat q=\hat\nu\hat g$.
+
+By Lemma~\ref{lem:explicit}, for $t\ge0$,
+$E(e^{t})=\sum_\rho a_\rho e^{\rho t}+r(t)$ with
+$a_\rho=1/(\rho(1-\rho))$ for each zero counted with multiplicity,
+$\sum_\rho|a_\rho|<\infty$ and $|r(t)|\le\log2\pi+1$. Put
+$F(t)=e^{-\beta t}E(e^{t})$ and let $T\ge0$. Integrating term by term,
+\[
+ I_1(T)=\int F(T+u)p(u)\,du
+ =\sum_\rho a_\rho e^{(\rho-\beta)T}\hat p(\rho-\beta)+O(e^{-\beta T}).
+\]
+For $\rho\in\mathcal R_\alpha$ the term vanishes, since
+$\rho-\beta\in\mathcal L$. For the other zeros
+$\re(\rho-\beta)<\alpha-\beta<0$, so $|\hat p(\rho-\beta)|\le1$ and the
+term is at most $|a_\rho|e^{-(\beta-\alpha)T}$. Hence
+$I_1(T)=O(e^{-(\beta-\alpha)T})$. Similarly
+\[
+ I_2(T)=\int F(T+u)e^{-i\gamma_0(T+u)}q(u)\,du
+ =\sum_\rho a_\rho e^{(\rho-\rho_0)T}\hat q(\rho-\rho_0)+O(e^{-\beta T}).
+\]
+The zeros equal to $\rho_0$ contribute $a=m_0/(\rho_0(1-\rho_0))\ne0$,
+where $m_0$ is the multiplicity of $\rho_0$, because $\hat q(0)=1$. The
+other zeros of $\mathcal R_\alpha$ contribute nothing: either
+$\rho-\rho_0\in\mathcal L$ and $\hat\nu(\rho-\rho_0)=0$, or
+$\rho-\rho_0\in\mathcal Z$ and $\hat g(\rho-\rho_0)=0$. The remaining
+zeros have $\re(\rho-\rho_0)<\alpha-\beta$ and $|\hat q|\le C$. Hence
+$I_2(T)=a+O(e^{-(\beta-\alpha)T})$.
+
+Let $\xi=\bar a/|a|$ and
+$W_\pm(T,u)=Cp(u)\pm\re\bigl(\xi e^{-i\gamma_0(T+u)}q(u)\bigr)$. Then
+$0\le W_\pm\le2Cp\le2C\|b\|_\infty$, and as $F$ is real
+\[
+ \pm\int F(T+u)W_\pm(T,u)\,du=\pm C\,I_1(T)+\re\bigl(\xi I_2(T)\bigr)
+ =|a|+O(e^{-(\beta-\alpha)T}).
+\]
+For large $T$ the right side is at least $|a|/2$, and since $W_\pm\ge0$
+we obtain $\int_0^L[\pm F(T+u)]_+\,du\ge|a|/(4C\|b\|_\infty)$. As
+$e^{-\beta(T+u)}\le e^{-\beta T}$ for $u\ge0$, this gives
+$\int_T^{T+L}[\pm E(e^{t})]_+\,dt\ge c\,e^{\beta T}$ with
+$c=|a|/(4C\|b\|_\infty)$, which is the assertion with $Y=e^{T}$.
+\end{proof}
+
+\begin{corollary}[Fixed-ratio criterion]\label{cor:fixed-ratio}
+The Riemann hypothesis holds if and only if for every $\theta$ with
+$\tfrac12<\theta<1$ there exist a constant $C_\theta$ and arbitrarily
+large $Y$ such that
+\[
+ E(X)\le C_\theta X^{\theta}\qquad(Y\le X\le A_\theta Y).
+\]
+\end{corollary}
+
+\begin{proof}
+Suppose the condition holds and a nontrivial zero $\rho_0$ has real part
+$\beta>\tfrac12$. Choose $\theta$ with $\tfrac12<\theta<\beta$. For the
+numbers $Y$ given by the condition
+\[
+ \int_Y^{A_\theta Y}[E(X)]_+\,\frac{dX}{X}\le C_\theta A_\theta^{\theta}
+ \log A_\theta\cdot Y^{\theta},
+\]
+which contradicts Theorem~\ref{thm:fixed-ratio}, applied with
+$\alpha=\theta$, when $Y$ is large. Hence no nontrivial zero lies to the
+right of the critical line, and by the symmetry $\rho\mapsto1-\rho$ none
+lies to the left. Conversely, under RH,
+$E(X)\le C_1\sqrt X$ for all $X\ge1$ by
+Corollary~\ref{cor:explicit-bounds}.
+\end{proof}
+
+The ratio $A_\theta$ depends only on $\theta$, through the zeros of real
+part at least $\theta$; it does not depend on the zero to be excluded.
+For $Y\ge A_\theta^{2}$ the interval $[Y,A_\theta Y]$ lies in
+$[Y,Y^{3/2}]$, so by Corollary~\ref{cor:fixed-ratio} an upper bound for $E$ is needed for
+Theorem~\ref{thm:RH} only on intervals of bounded ratio. (The twisted criterion of Section~\ref{sec:twisted}, through which \eqref{eq:W} is used, assumes the bound for all large $X$.) Theorem~\ref{thm:fixed-ratio}
+also shows that $E$ takes values of both signs and of size
+$X^{\beta}$ in every interval $[Y,A_\alpha Y]$ with $Y$ large, for
+every zero of real part $\beta>\alpha$.
+
+\section{Reduction to an inequality for prime powers}\label{sec:nodes}
+
+Recall the sum $\Phi(N)$ defined in \eqref{eq:Phi}. Its terms are
+$\Lambda(n)$ times weights in $(0,1]$.
+
+\begin{lemma}\label{lem:ramp-integer}
+For every integer $N\ge1$,
+\[
+ E(N)=\gE N-\Phi(N)+s_N,\qquad s_N=\log N!-N\log N+N,\qquad
+ 1\le s_N\le1+\log N .
+\]
+\end{lemma}
+\begin{proof}
+The exponent of a prime $p$ in $N!$ is $\sum_{i\ge1}\lfloor N/p^{i}\rfloor$,
+so $\log N!=\sum_{n\le N}\Lambda(n)\lfloor N/n\rfloor$. Since
+$N/n-1=\lfloor N/n\rfloor-(1-\{N/n\})$,
+\[
+ \sum_{n\le N}\Lambda(n)\Bigl(\frac Nn-1\Bigr)=\log N!-\Phi(N),
+\]
+and \eqref{eq:E} gives the identity. Because the logarithm is increasing
+and $\int_1^{N}\log t\,dt=N\log N-N+1$,
+\[
+ \log N!-\log N=\sum_{k=1}^{N-1}\log k\le\int_1^{N}\log t\,dt
+   \le\sum_{k=2}^{N}\log k=\log N! ,
+\]
+which is $1\le s_N\le1+\log N$.
+\end{proof}
+
+\begin{lemma}\label{lem:interp}
+Let $1\le u<v$. For every $x\in[u,v]$,
+\[
+ E(x)\le\max\bigl(E(u),E(v)\bigr)+\frac{(v-u)^{2}}{8u}.
+\]
+\end{lemma}
+\begin{proof}
+For $x\ge1$ write $E(x)=S(x)-h(x)$ with
+$S(x)=\sum_{n\ge1}\Lambda(n)\max(x/n-1,0)$ and
+$h(x)=x\log x-(1+\gE)x$. The function $S$ is a sum of convex functions
+with nonnegative coefficients, finitely many of which are nonzero on
+$[u,v]$, so it is convex. For a function $f$ on $[u,v]$ let $Lf$ be the
+affine function that agrees with $f$ at $u$ and at $v$. Then $S\le LS$
+on $[u,v]$. Since $h''(x)=1/x$, for each $x\in[u,v]$ there is
+$\xi\in[u,v]$ with
+\[
+ (Lh-h)(x)=\tfrac12h''(\xi)(x-u)(v-x)\le\frac{(v-u)^{2}}{8u}.
+\]
+Hence $E=S-h\le LS-h=LE+(Lh-h)$, and $LE\le\max(E(u),E(v))$ on $[u,v]$.
+\end{proof}
+
+The next theorem is Theorem~\ref{thm:intro-nodes}.
+
+\begin{theorem}\label{thm:nodes}
+RH holds if and only if for every $\eta>0$ there are $C_\eta>0$ and
+arbitrarily large integers $M$ such that
+\begin{equation}\label{eq:nodes}
+ \Phi(m^{4})\ge\gE\,m^{4}-C_\eta\,m^{2+4\eta}
+ \qquad\text{for all integers }M\le m\le\lceil M^{5/4}\rceil .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Suppose that the condition holds. Let $0<\eta\le\tfrac12$, let
+$M\ge2$ be as in the condition, and put
+$K=\lceil M^{5/4}\rceil$. By Lemma~\ref{lem:ramp-integer},
+\[
+ E(m^{4})\le C_\eta\,m^{2+4\eta}+1+4\log m\qquad(M\le m\le K).
+\]
+Let $M\le m<K$ and $x\in[m^{4},(m+1)^{4}]$, and apply
+Lemma~\ref{lem:interp} with $u=m^{4}$ and $v=(m+1)^{4}$. We have
+$v-u\le15m^{3}$, so $(v-u)^{2}/(8u)\le\tfrac{225}8m^{2}$, and
+$m+1\le2m\le2x^{1/4}$. Therefore
+\[
+ E(x)\le C_\eta\,(2x^{1/4})^{2+4\eta}+1+4\log(2x^{1/4})+\tfrac{225}8\sqrt x
+     \le C'_\eta\,x^{1/2+\eta},
+\]
+where $C'_\eta$ depends only on $\eta$ and $C_\eta$. The intervals
+$[m^{4},(m+1)^{4}]$ with $M\le m<K$ cover $[M^{4},M^{5}]$. Thus, with
+$Y=M^{4}$, we have $E(x)\le C'_\eta x^{1/2+\eta}$ on $[Y,Y^{5/4}]$, and
+$Y$ is arbitrarily large. This is the condition of
+Corollary~\ref{cor:criterion} with $\delta=\tfrac14$ and
+$\theta=\tfrac12+\eta$; for $\theta>1$ the condition follows from the
+case $\theta=1$. Hence RH holds.
+
+Conversely, if RH holds, Lemma~\ref{lem:ramp-integer} and
+Corollary~\ref{cor:explicit-bounds} give
+$\Phi(N)\ge\gE N-E(N)\ge\gE N-C_1\sqrt N$ for every integer $N\ge1$, so
+\eqref{eq:nodes} holds for every $m\ge1$ and every $\eta>0$, with
+$C_\eta=C_1$.
+\end{proof}
+
+\subsection{Exceptional values of \texorpdfstring{$m$}{m}}
+The next results allow exceptions to \eqref{eq:nodes} within the
+range. Put
+\[
+ a_m=\frac{\bigl[\gE m^{4}-\Phi(m^{4})\bigr]_+}{m^{3}}\qquad(m\ge1).
+\]
+By Lemma~\ref{lem:ramp-integer} and
+Corollary~\ref{cor:explicit-bounds},
+\begin{equation}\label{eq:am-upper}
+ a_m\le\frac{[E(m^{4})]_+}{m^{3}}\le C_1\,m^{4B-3}.
+\end{equation}
+
+\begin{proposition}\label{prop:nodes-lower}
+Suppose $B>\tfrac12$, and let $\tfrac12<\beta<B$ and $0<\delta\le1$.
+For every sufficiently large integer $M$,
+\[
+ \sum_{M\le m\le\lceil M^{1+\delta}\rceil}a_m\ \ge\ M^{4\beta-2}.
+\]
+\end{proposition}
+\begin{proof}
+Choose $\sigma>2$ so that $Q=\sigma-\beta$ satisfies
+$(2-\beta)/Q\le\delta^{2}/512$, and let $\omega$, $d$, $c$, $N_0$ and
+$\phi_N$ be as in Lemma~\ref{lem:pole}. Let $M\ge2$ be an integer, and
+put $K=\lceil M^{1+\delta}\rceil$, $T=4\log M$ and
+$N=\lfloor(1+\delta/2)QT\rfloor$. Since $0\le1+\cos\le2$, the bound
+\eqref{eq:trivial} and Lemma~\ref{lem:local} give
+\begin{equation}\label{eq:JN-upper}
+  J_N\le2\int_{T}^{(1+\delta)T}[E(e^{t})]_+\,K_N(t)\,dt+8C_{\rm triv}\,Q^{-N-1}.
+\end{equation}
+The intervals $[m^{4},(m+1)^{4}]$ with $M\le m<K$ cover
+$[M^{4},M^{4(1+\delta)}]$. By Lemma~\ref{lem:ramp-integer}, for $n\ge2$,
+\[
+ [E(n^{4})]_+\le a_nn^{3}+1+4\log n\le a_nn^{3}+n^{2}.
+\]
+Let $M\le m<K$ and $x\in[m^{4},(m+1)^{4}]$. By Lemma~\ref{lem:interp},
+as in the proof of Theorem~\ref{thm:nodes}, and since
+$(m+1)^{3}\le8m^{3}$ and $(m+1)^{2}\le4m^{2}$,
+\[
+ [E(x)]_+\le[E(m^{4})]_++[E((m+1)^{4})]_++\tfrac{225}8m^{2}
+   \le(a_m+8a_{m+1})\,m^{3}+34\,m^{2}.
+\]
+The corresponding values of $t=\log x$ fill the interval
+$I_m=[4\log m,4\log(m+1)]$, whose length is at most $4/m$. For
+$t\in I_m$ we have $m^{4\beta}\le e^{\beta t}$, hence
+\[
+ m^{4\beta}K_N(t)\le e^{-Qt}\frac{t^{N}}{N!}
+   \le\Bigl(\frac N{eQ}\Bigr)^{N}\frac1{N!}\le Q^{-N},
+\]
+because $e^{-Qt}t^{N}$ is largest at $t=N/Q$ and $N!\ge(N/e)^{N}$. Since
+$m\ge M$ and $4\beta>2$, it follows that
+\[
+ \int_{I_m}(a_m+8a_{m+1})\,m^{3}K_N(t)\,dt
+   \le4(a_m+8a_{m+1})\,m^{2-4\beta}Q^{-N}
+   \le4(a_m+8a_{m+1})\,M^{2-4\beta}Q^{-N}.
+\]
+For $t\in I_m$ we also have $m^{2}\le e^{t/2}\le M^{2-4\beta}e^{\beta t}$,
+because $t\ge T=4\log M$ and $\beta>\tfrac12$. Summing over $m$ and
+using \eqref{eq:mass},
+\[
+ \int_{T}^{(1+\delta)T}[E(e^{t})]_+\,K_N(t)\,dt
+  \le M^{2-4\beta}Q^{-N-1}\Bigl(36\,Q\sum_{M\le m\le K}a_m+34\Bigr).
+\]
+With \eqref{eq:JN-upper} and Lemma~\ref{lem:pole}, for $N\ge N_0$,
+\[
+ c\,d^{-N-1}\le J_N\le Q^{-N-1}\Bigl(M^{2-4\beta}
+      \Bigl(72\,Q\sum_{M\le m\le K}a_m+68\Bigr)+8C_{\rm triv}\Bigr),
+\]
+that is,
+\[
+  72\,Q\sum_{M\le m\le K}a_m\ \ge\ M^{4\beta-2}\bigl(c\,(Q/d)^{N+1}-8C_{\rm triv}\bigr)-68 .
+\]
+Since $Q>d$ and $N\to\infty$ as $M\to\infty$, the right side exceeds
+$72\,Q\,M^{4\beta-2}$ for all large $M$.
+\end{proof}
+
+\begin{theorem}\label{thm:nodes-avg}
+RH holds if and only if for every $\varepsilon>0$
+there are arbitrarily large integers $M$ with
+\begin{equation}\label{eq:nodes-avg}
+ \sum_{M\le m\le\lceil M^{5/4}\rceil}
+   \frac{\bigl[\gE m^{4}-\Phi(m^{4})\bigr]_+}{m^{3}}\le M^{\varepsilon}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Put $K=\lceil M^{5/4}\rceil$. If RH holds, then $B=\tfrac12$ and
+\eqref{eq:am-upper} gives $a_m\le C_1/m$, so the sum in
+\eqref{eq:nodes-avg} is at most $C_1(1+\log K)$, which is less than
+$M^{\varepsilon}$ when $M$ is large. If $B>\tfrac12$, take
+$\tfrac12<\beta<B$ and $\delta=\tfrac14$ in
+Proposition~\ref{prop:nodes-lower}: the sum in \eqref{eq:nodes-avg} is
+at least $M^{4\beta-2}$ for every large $M$, and the condition fails for
+$\varepsilon<4\beta-2$.
+\end{proof}
+
+The condition of Theorem~\ref{thm:nodes} implies that of
+Theorem~\ref{thm:nodes-avg} directly. Given $\varepsilon>0$, take
+$\eta<\varepsilon/6$. If \eqref{eq:nodes} holds for an integer $M$, then
+$a_m\le C_\eta m^{4\eta-1}\le C_\eta K^{4\eta}/m$ in the range, so the
+sum in \eqref{eq:nodes-avg} is at most $C_\eta K^{4\eta}(1+\log K)$,
+which is at most $M^{\varepsilon}$ when $M$ is large.
+
+A bound with a power saving for the number of exceptional $m$, at a
+single threshold, already limits the real parts of the zeros.
+
+\begin{corollary}\label{cor:density}
+Let $\kappa>0$. Suppose there are $c>0$, $C$ and arbitrarily large integers
+$M$ such that, with $K=\lceil M^{5/4}\rceil$,
+\begin{equation}\label{eq:density}
+ \#\bigl\{M\le m\le K:\ \gE m^{4}-\Phi(m^{4})>m^{2+\kappa}\bigr\}\le C\,K^{1-c}.
+\end{equation}
+Then $B\le\tfrac12+\tfrac\kappa4$. Conversely, if $B<\tfrac12+\tfrac\kappa4$
+then the set in \eqref{eq:density} is empty for all large $M$.
+\end{corollary}
+\begin{proof}
+By \eqref{eq:am-upper}, $\gE m^{4}-\Phi(m^{4})\le C_1m^{4B}$. If
+$4B<2+\kappa$ this is less than $m^{2+\kappa}$ for large $m$, which proves the
+converse.
+
+Suppose \eqref{eq:density} holds, and suppose that $b:=B-\tfrac12$
+satisfies $4b>\kappa$. We bound the sum of
+$a_m$ over $M\le m\le K$ from above. The $m$ not counted in
+\eqref{eq:density} have $a_m\le m^{\kappa-1}\le K^{\kappa}/m$ and
+contribute at most $K^{\kappa}(1+\log K)$. The counted $m$ are at most
+$L=CK^{1-c}$ integers in $[1,K]$, each with $a_m\le C_1m^{4b-1}$ by
+\eqref{eq:am-upper}. They contribute at most $C_1LK^{4b-1}=C_1CK^{4b-c}$ if
+$4b\ge1$, and at most $C_1\sum_{j\le L}j^{4b-1}\le C_1L^{4b}/(4b)$ if
+$4b<1$, because $m^{4b-1}$ then decreases. Hence
+\[
+ \sum_{M\le m\le K}a_m\le C'K^{\nu}(1+\log K),\qquad
+ \nu=\max\bigl(\kappa,\ 4b-c\min(1,4b)\bigr)<4b .
+\]
+Choose $\tfrac12<\beta<B$ and $0<\delta\le\tfrac18$ with
+$(4\beta-2)/(1+\delta)>\nu$, and put
+$M_1=\lfloor(K-1)^{1/(1+\delta)}\rfloor$. For large $M$ we have
+$M\le M_1$, $\lceil M_1^{1+\delta}\rceil\le K$ and
+$M_1\ge\tfrac12K^{1/(1+\delta)}$. Since $a_m\ge0$,
+Proposition~\ref{prop:nodes-lower} gives
+\[
+ \sum_{M\le m\le K}a_m\ \ge\sum_{M_1\le m\le\lceil M_1^{1+\delta}\rceil}a_m
+   \ \ge\ M_1^{4\beta-2}\ \ge\ \tfrac14K^{(4\beta-2)/(1+\delta)} .
+\]
+For large $M$ this contradicts the upper bound. Hence $4b\le\kappa$.
+\end{proof}
+
+In particular RH follows if for every $\kappa>0$ there
+are $c>0$ and $C$ such that \eqref{eq:density} holds for arbitrarily
+large $M$. For a single $\kappa<2$ such a bound gives the zero-free
+half-plane $\re s>\tfrac12+\tfrac\kappa4$.
+
+\subsection{The inequality in terms of primes}
+The inequality \eqref{eq:nodes} can be stated for the function
+$\vartheta$ alone, and for the primes above $m^{2}$ alone.
+
+\begin{lemma}\label{lem:ramp-psi}
+For every $x\ge1$,
+\[
+ E(x)=x\int_x^{\infty}\frac{t-\psi(t)}{t^{2}}\,dt ,
+\]
+where the integral converges as an improper integral.
+\end{lemma}
+\begin{proof}
+For $n\le x$ we have $x/n-1=x\int_n^{x}t^{-2}\,dt$. Summing over $n$
+with the weights $\Lambda(n)$ gives
+$\sum_{n\le x}\Lambda(n)(x/n-1)=x\int_1^{x}\psi(t)\,t^{-2}\,dt$, and
+$x\log x=x\int_1^{x}t\cdot t^{-2}\,dt$. Hence
+\[
+ \frac{E(x)}x=\int_1^{x}\frac{\psi(t)-t}{t^{2}}\,dt+1+\gE .
+\]
+Subtracting this from the same identity at $U>x$ gives
+$E(U)/U-E(x)/x=\int_x^{U}(\psi(t)-t)\,t^{-2}\,dt$, and $E(U)/U\to0$ as
+$U\to\infty$ by Corollary~\ref{cor:explicit-bounds}.
+\end{proof}
+
+\begin{corollary}\label{cor:psi-form}
+Put $I(x)=\int_x^{\infty}(t-\vartheta(t))\,t^{-2}\,dt$. Then
+$0\le x\,I(x)-E(x)\le2c_1\sqrt x$ for $x\ge1$. Consequently the
+condition of Theorem~\ref{thm:nodes} holds if and only if for every
+$\eta>0$ there are $C_\eta>0$ and arbitrarily large integers $M$ with
+\[
+ I(m^{4})\le C_\eta\,m^{-2+4\eta}\qquad(M\le m\le\lceil M^{5/4}\rceil),
+\]
+and the condition of Theorem~\ref{thm:nodes-avg} holds if and only if
+for every $\varepsilon>0$ there are arbitrarily large integers $M$ with
+$\sum_{M\le m\le\lceil M^{5/4}\rceil}m\,[I(m^{4})]_+\le M^{\varepsilon}$.
+\end{corollary}
+\begin{proof}
+By Lemma~\ref{lem:cheb}, $0\le\psi(t)-\vartheta(t)\le c_1\sqrt t$, so
+Lemma~\ref{lem:ramp-psi} gives
+$0\le xI(x)-E(x)\le x\int_x^{\infty}c_1t^{-3/2}\,dt=2c_1\sqrt x$. By
+Lemma~\ref{lem:ramp-integer}, $\gE m^{4}-\Phi(m^{4})=E(m^{4})-s_{m^{4}}$.
+Hence $\gE m^{4}-\Phi(m^{4})$ and $m^{4}I(m^{4})$ differ by at most
+$c_2m^{2}$, with an absolute constant $c_2$. This gives the first
+equivalence, with a change of $C_\eta$. In the second the two sums
+differ by at most $c_2\sum_{M\le m\le\lceil M^{5/4}\rceil}1/m\le
+c_2(1+\log M)$, and $\varepsilon$ is arbitrary.
+\end{proof}
+
+Thus what is needed is an upper bound for the integrals $I(m^{4})$;
+no bound for $|\vartheta(t)-t|$ is required.
+
+For an integer $N\ge2$ put
+\[
+ \Phi^{\sharp}(N)=\sum_{\sqrt N<p\le N}(\log p)\bigl(1-\{N/p\}\bigr),
+ \qquad
+ I^{\sharp}(N)=\int_{\sqrt N}^{N}\bigl(1-\{N/u\}\bigr)\,du .
+\]
+
+\begin{corollary}\label{cor:large-primes}
+There is an absolute constant $c_3$ such that for every integer $N\ge2$
+\[
+ \bigl|\bigl(\gE N-\Phi(N)\bigr)
+       -\bigl(I^{\sharp}(N)-\Phi^{\sharp}(N)\bigr)\bigr|\le c_3\sqrt N .
+\]
+Consequently Theorems~\ref{thm:nodes} and~\ref{thm:nodes-avg} remain
+true with $I^{\sharp}(m^{4})-\Phi^{\sharp}(m^{4})$ in place of
+$\gE m^{4}-\Phi(m^{4})$. In particular RH holds if and only if
+for every $\eta>0$ there are $C_\eta>0$ and arbitrarily large integers
+$M$ with
+\[
+ \sum_{m^{2}<p\le m^{4}}(\log p)\bigl(1-\{m^{4}/p\}\bigr)
+ \ \ge\ \int_{m^{2}}^{m^{4}}\bigl(1-\{m^{4}/u\}\bigr)\,du-C_\eta\,m^{2+4\eta}
+ \qquad(M\le m\le\lceil M^{5/4}\rceil).
+\]
+\end{corollary}
+\begin{proof}
+The weights $1-\{N/n\}$ lie in $(0,1]$. The terms of $\Phi(N)$ with
+$n\le\sqrt N$ have total at most $\psi(\sqrt N)$, and the terms with
+$n=p^{j}$, $j\ge2$, have total at most $\psi(N)-\vartheta(N)$. By
+Lemma~\ref{lem:cheb} both are $O(\sqrt N)$, so
+$0\le\Phi(N)-\Phi^{\sharp}(N)\le c\sqrt N$. For the integral, substitute
+$v=N/u$:
+\[
+ \int_0^{N}\bigl(1-\{N/u\}\bigr)\,du
+ =N\sum_{j\ge1}\int_j^{j+1}\frac{j+1-v}{v^{2}}\,dv
+ =N\sum_{j\ge1}\Bigl(\frac1j-\log\Bigl(1+\frac1j\Bigr)\Bigr)
+ =\gE N ,
+\]
+and the part of the integral with $u<\sqrt N$ lies between $0$ and
+$\sqrt N$. So $0\le\gE N-I^{\sharp}(N)\le\sqrt N$. This proves the
+inequality. In \eqref{eq:nodes} the replacement changes $C_\eta$ by at
+most $c_3$, and in \eqref{eq:nodes-avg} it changes the sum by at most
+$c_3(1+\log M)$.
+\end{proof}
+
+In this form the condition concerns the primes in $(m^{2},m^{4}]$
+only. It compares the sum of $(\log p)\,f(p)$ over these primes with the
+integral of $f$ over the same interval, for the single function
+$f(u)=1-\{m^{4}/u\}$, and only a lower bound for the sum is needed.
+
+The cutoffs can be made sparser still, and the inequality need only hold
+on average over short blocks, with cancellation inside each block. For
+an integer $k\ge1$ and integers $j\ge1$ put
+\[
+ S_k(j)=\sum_{j\le m<2^{1/k}j}\frac{\gE m^{k}-\Phi(m^{k})}{m^{1+k/2}} ,
+\]
+and let $A_\theta$ be the ratio of Section~\ref{sec:criterion}.
+
+\begin{theorem}\label{thm:signed-k}
+Let $k\ge1$ be an integer. RH holds if and only if for every $\theta$
+with $\tfrac12<\theta<1$ there are a constant $C$ and arbitrarily large
+integers $M$ with
+\[
+ \sum_{M\le j\le A_\theta^{1/k}M}\frac{[S_k(j)]_+}{j}\le C\,M^{k(\theta-1/2)} .
+\]
+\end{theorem}
+
+\begin{proof}
+Let $B$ be the supremum of the real parts of the zeros and
+$b=B-\tfrac12$. By Corollary~\ref{cor:explicit-bounds}, $|E(t)|\le C_1t^{B}$ for
+$t\ge1$. By \cite[Theorem~9.2]{T}, the number of zeros with
+$n<|\im\rho|\le n+1$ is $O(\log(2n))$ for integers $n\ge2$.
+Summing over $n$ gives $\sum_\rho|\rho|^{-3/2}<\infty$. Since
+$|1-\rho|\ge c|\rho|$ for every nontrivial zero with an absolute $c>0$
+(because $|1-\rho|\ge|\im\rho|\ge\frac12|\rho|$ when $|\im\rho|\ge1$, and
+the finitely many zeros with $|\im\rho|<1$ are not real, by
+Lemma~\ref{lem:no-real}), the explicit formula of Lemma~\ref{lem:explicit}
+and $|e^{\rho h}-1|\le2e(|\rho|h)^{1/2}$ give
+\begin{equation}\label{eq:modulus}
+ |E(te^{h})-E(t)|\le C_3\bigl(1+t^{B}h^{1/2}\bigr)\qquad(t\ge1,\ 0\le h\le1).
+\end{equation}
+If RH holds, then $|\gE m^{k}-\Phi(m^{k})|\le|E(m^{k})|+1+k\log m\ll m^{k/2}$
+by Corollary~\ref{cor:explicit-bounds} and Lemma~\ref{lem:ramp-integer}, so
+$S_k(j)=O_k(1)$ and the sum in the theorem is $O_k(\log A_\theta)$.
+
+Suppose now that the condition holds and $B>\tfrac12$. Choose $\theta$
+with $\tfrac12<\theta<\min(B,1)$ and then a zero $\rho_0=\beta+i\gamma_0$
+with $\beta>\max(\theta,B-\frac1{2k})$. Put
+\[
+ F(X)=\int_0^{\log2}e^{-v/2}E(Xe^{v})\,dv=\sqrt X\int_X^{2X}E(t)\,t^{-3/2}\,dt .
+\]
+By Lemma~\ref{lem:explicit}, $F(e^{t})=\sum_\rho a_\rho\lambda(\rho)e^{\rho t}+O(1)$
+where $a_\rho=1/(\rho(1-\rho))$ and
+$\lambda(\rho)=\int_0^{\log2}e^{(\rho-1/2)v}\,dv$. The latter satisfies
+$|\lambda(\rho)|\le\sqrt2\log2$ and $\lambda(\rho_0)\ne0$, because
+$|2^{\rho_0-1/2}|>1$. The proof of Theorem~\ref{thm:fixed-ratio} uses only
+an expansion of this kind of a real function with absolutely summable
+coefficients, nonzero at $\rho_0$; it therefore gives
+$\int_Y^{A_\theta Y}[F(X)]_+\,dX/X\ge cY^{\beta}$ for all large $Y$.
+
+Let $j^{k}\le X<(j+1)^{k}$ and $\ell=\lceil2^{1/k}j\rceil$. The
+logarithmic distances from $X$ to $j^{k}$ and from $2X$ to $\ell^{k}$ are
+$O(k/j)$, so replacing the interval $[X,2X]$ by $[j^{k},\ell^{k}]$ changes
+$F(X)/\sqrt X$ by $O_k(j^{kb-1})$. For $j\le m<\ell$ the integral of
+$t^{-3/2}$ over $[m^{k},(m+1)^{k}]$ is $km^{-1-k/2}+O_k(m^{-2-k/2})$. For $j\ge k$ and $t$ in this interval,
+$0\le\log(t/m^k)\le k/m\le1$, so $E(t)=E(m^{k})+O_k(1+m^{kB-1/2})$ by \eqref{eq:modulus}.
+With Lemma~\ref{lem:ramp-integer} this gives
+\[
+ F(X)/\sqrt X=k\,S_k(j)+O_k\bigl(j^{kb-1/2}+j^{-k/2}\log2j\bigr).
+\]
+Take $Y=M^{k}$ with $M$ as in the condition. The interval
+$[Y,A_\theta Y]$ is covered by the intervals $[j^{k},(j+1)^{k}]$ with
+$M\le j\le A_\theta^{1/k}M$, of logarithmic length at most $k/j$. Hence
+\[
+ \begin{aligned}
+ \int_Y^{A_\theta Y}\Bigl[\frac{F(X)}{\sqrt X}\Bigr]_+\frac{dX}X
+ &\le k^{2}\sum_{M\le j\le A_\theta^{1/k}M}\frac{[S_k(j)]_+}{j}
+ +O_{k,\theta}\bigl(M^{kb-1/2}+1\bigr)\\
+ &\le k^{2}CM^{k(\theta-1/2)}+O_{k,\theta}\bigl(M^{kb-1/2}+1\bigr),
+ \end{aligned}
+\]
+while the left side is at least
+$(A_\theta Y)^{-1/2}cY^{\beta}\gg M^{k(\beta-1/2)}$. Since
+$\beta>\theta$, $k(\beta-\frac12)>kb-\frac12$ and $\beta>\frac12$, this is
+impossible for large $M$. So $B=\tfrac12$, which is RH.
+\end{proof}
+
+By Corollary~\ref{cor:large-primes} the theorem remains true with
+$I^{\sharp}(m^{k})-\Phi^{\sharp}(m^{k})$ in place of
+$\gE m^{k}-\Phi(m^{k})$, since each term changes by $O(1/m)$ and so each
+$S_k(j)$ by $O_k(1)$. In a window $[Y,A_\theta Y]$ the condition involves
+the $O_\theta(Y^{1/k})$ cutoffs $m^{k}$: the starting values $j^{k}$ lie in
+$[Y,A_\theta Y]$, and the cutoffs of their blocks lie below $2A_\theta Y$.
+Since $S_k(j)$ is a signed sum,
+an excess of prime weight at one cutoff of a block compensates a deficit
+at another.
+
+
+\section{The twisted criterion}\label{sec:twisted}
+The arithmetic input, Theorem~\ref{n:thm:onesided}, is a one-sided bound for a sum of the same kind as $E$, in which the
+weight $\Lambda(n)$ is replaced by a nonnegative twisted weight on one residue class. This section shows
+that the method of Section~\ref{sec:criterion} applies to such sums, and deduces the criterion that
+Theorem~\ref{n:thm:onesided} verifies.
+
+\subsection{The twisted sum}\label{tw:sec:sum}
+Let $q$ be a positive integer divisible by $8$, and let $d$ be a prime with $d\equiv7\pmod8$ and $d\nmid q$.
+Write $\chi_d(n)=(n/d)$ for the Legendre symbol and $\phi$ for Euler's function. For $n\ge1$ put
+\[
+ \lambda_{q,d}(n)=\Lambda(n)\bigl(1-\chi_d(n)\bigr)\quad\text{if }n\equiv1\pmod q,\qquad
+ \lambda_{q,d}(n)=0\quad\text{otherwise}.
+\]
+Then $0\le\lambda_{q,d}(n)\le2\Lambda(n)$. For a Dirichlet character $\psi$ modulo $q$ the product
+$\psi\chi_d$ is a character modulo $qd$. It is nonprincipal: by the Chinese remainder theorem there is an integer $n\equiv1\pmod q$ with $\chi_d(n)=-1$, and then $(\psi\chi_d)(n)=-1$.
+
+\begin{lemma}\label{tw:lem:series}
+For $\re s>1$,
+\begin{equation}\label{tw:eq:series}
+ F_{q,d}(s):=\sum_{n\ge1}\lambda_{q,d}(n)n^{-s}
+   =\frac1{\phi(q)}\sum_{\psi\bmod q}\Bigl(-\frac{L'}{L}(s,\psi)+\frac{L'}{L}(s,\psi\chi_d)\Bigr).
+\end{equation}
+The function $F_{q,d}$ extends meromorphically to the plane. In $\re s>0$ its poles are simple. At $s=1$
+it has a simple pole with residue $1/\phi(q)$. At a point $s_0\ne1$ with $\re s_0>0$ its residue is
+$\bigl(n'(s_0)-n(s_0)\bigr)/\phi(q)$, where
+\[
+ n(s_0)=\sum_{\psi\bmod q}\operatorname{ord}_{s_0}L(s,\psi),\qquad
+ n'(s_0)=\sum_{\psi\bmod q}\operatorname{ord}_{s_0}L(s,\psi\chi_d).
+\]
+\end{lemma}
+\begin{proof}
+For $\re s>1$ and every character $\chi$, $-L'/L(s,\chi)=\sum_n\chi(n)\Lambda(n)n^{-s}$ \cite[Chs.~1 and~4]{Dav}.
+By orthogonality, $\phi(q)^{-1}\sum_\psi\psi(n)$ is $1$ if $n\equiv1\pmod q$ and $0$ otherwise, for
+every $n$ (both sides vanish when $(n,q)>1$). Summing $\Lambda(n)\bigl(1-\chi_d(n)\bigr)n^{-s}$ against
+this indicator gives \eqref{tw:eq:series}.
+
+Every $L(s,\chi)$ is meromorphic in the plane. It is entire unless $\chi$ is principal, and then its
+only pole is a simple pole at $s=1$ \cite[Ch.~9]{Dav}. Hence $-L'/L(s,\chi)$ is meromorphic, with simple
+poles. At a point $s_0\ne1$ the residue is minus the order of $L(s,\chi)$ at $s_0$. At $s=1$ the residue
+is $+1$ if $\chi$ is principal, and minus the order of vanishing otherwise, and that order is $0$ because
+$L(1,\chi)\ne0$ for nonprincipal $\chi$ \cite[Ch.~4]{Dav}. In \eqref{tw:eq:series} only the principal
+character $\psi_0$ modulo $q$ is principal. So the residue at $1$ is $1/\phi(q)$, and the residue at
+$s_0\ne1$ is as stated.
+\end{proof}
+
+Write $\Theta_{q,d}$ for the set of points $s_0$ with $\re s_0>0$, $s_0\ne1$ and $n(s_0)\ne n'(s_0)$.
+Every bounded region contains only finitely many of them. By Lemma~\ref{tw:lem:series}, $F_{q,d}$
+has the Laurent expansion $F_{q,d}(s)=\phi(q)^{-1}(s-1)^{-1}+A_{q,d}+O(|s-1|)$ at $s=1$, for a
+constant $A_{q,d}$. Put $c_{q,d}=A_{q,d}-1/\phi(q)$ and define, for $X\ge1$,
+\begin{equation}\label{tw:eq:E}
+ E_{q,d}(X)=\sum_{n\le X}\lambda_{q,d}(n)\Bigl(\frac Xn-1\Bigr)-\frac{X\log X}{\phi(q)}-c_{q,d}\,X .
+\end{equation}
+For $q=1$ and the weight $\Lambda$ this would be the function $E$ of \eqref{eq:E}. As there,
+$0\le\sum_{n\le X}\lambda_{q,d}(n)(X/n-1)\le2X\log X(1+\log X)$, so
+\begin{equation}\label{tw:eq:trivial}
+ |E_{q,d}(X)|\le C_\lambda X^{2}\qquad(X\ge1),
+\end{equation}
+with $C_\lambda$ depending on $q$ and $d$.
+
+\begin{lemma}\label{tw:lem:mellin}
+For $\re s>1$ put $M_{q,d}(s)=\int_1^\infty E_{q,d}(X)X^{-s-1}\,dX$. Then
+\[
+ s(s-1)\,M_{q,d}(s)=F_{q,d}(s)-\frac{s}{\phi(q)(s-1)}-c_{q,d}\,s .
+\]
+The function $M_{q,d}$ extends meromorphically to the plane. In $\re s>0$ its only singularities are
+simple poles at the points $\rho\in\Theta_{q,d}$, where the residue is
+$\bigl(n(\rho)-n'(\rho)\bigr)/\bigl(\phi(q)\rho(1-\rho)\bigr)\ne0$. All of these points have real part at
+most $1$.
+\end{lemma}
+\begin{proof}
+Put $\sigma=\re s>1$. By $0\le\lambda_{q,d}(n)\le2\Lambda(n)$, the sum of
+the absolute ramp integrals is at most
+$2[\sigma(\sigma-1)]^{-1}\sum_{n\ge1}\Lambda(n)n^{-\sigma}<\infty$.
+Thus we may integrate the terms separately, using
+$\int_n^\infty(X/n-1)X^{-s-1}dX=n^{-s}/(s(s-1))$. Also
+$\int_1^\infty X\log X\cdot X^{-s-1}dX=(s-1)^{-2}$ and $\int_1^\infty X\cdot X^{-s-1}dX=(s-1)^{-1}$. Near
+$s=1$ the right side is
+$\phi(q)^{-1}(s-1)^{-1}+A_{q,d}-\phi(q)^{-1}(s-1)^{-1}-\phi(q)^{-1}-c_{q,d}+O(|s-1|)=O(|s-1|)$, by the
+choice of $c_{q,d}$, so $M_{q,d}$ is regular at $1$. Elsewhere in $\re s>0$ we have $s(s-1)\ne0$, and
+the singularities and residues come from Lemma~\ref{tw:lem:series}. No $L(s,\chi)$ vanishes in
+$\re s>1$, by its Euler product, so the points of $\Theta_{q,d}$ have real part at most $1$.
+\end{proof}
+
+\subsection{Excursions of the twisted sum}\label{tw:sec:excursion}
+The proof of Theorem~\ref{thm:excursion} used only three properties of $E$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item the bound \eqref{eq:trivial};
+\item the meromorphy of $M_E$ in $\re s>0$, with simple poles on a locally finite set;
+\item the fact that none of these poles is real.
+\end{enumerate}
+The last fact may fail for $M_{q,d}$. Lemma~\ref{tw:lem:pole} replaces it by a sign condition at the
+real poles.
+
+\begin{lemma}\label{tw:lem:pole}
+Let $0\le\beta<1$, and let $F\colon[1,\infty)\to\mathbb R$ be continuous with $|F(X)|\le C_FX^{2}$.
+For $\re s>2$ put $M_F(s)=\int_1^\infty F(X)X^{-s-1}dX$.
+Suppose that $M_F$ extends meromorphically to $\re s>0$ with only simple poles.
+Suppose also that the set $\mathcal P$ of its poles with real part greater than $\beta$ is
+nonempty and locally finite, lies in $\re s\le1$, and has positive residue at each of its real points. Let
+$\sigma>2$. Then there are $\sigma'\in(\sigma,\sigma+1)$, a real number $\omega$, numbers $0<\tilde d<Q':=\sigma'-\beta$
+and $c>0$, an integer $N_0$, and for each $N$ a real number $\phi_N$, such that with
+$K'_N(t)=e^{-\sigma' t}t^{N}/N!$,
+\[
+ \int_0^\infty F(e^{t})\,K'_N(t)\bigl(1+\cos(\omega t-\phi_N)\bigr)\,dt\ \ge\ c\,\tilde d^{-N-1}
+ \qquad(N\ge N_0).
+\]
+\end{lemma}
+\begin{proof}
+If $\mathcal P$ contains a real pole $\rho_*$, then at any $\sigma'\in[\sigma,\sigma+1]$ a nearest
+pole has distance at most $\sigma'-\rho_*$. It lies in the fixed rectangle
+$\rho_*\le\re s\le1$, $|\im s|\le \sigma+1-\rho_*$, which is compact in $\re s>0$. There are
+finitely many poles in this rectangle. Choose $\sigma'\in(\sigma,\sigma+1)$ avoiding the finitely
+many points of equal distance from two distinct poles in the rectangle at least one of which is
+real. Indeed, if the real pole is $\rho$ and the other is $b+i\tau$, the equality is
+$(\sigma'-\rho)^2=(\sigma'-b)^2+\tau^2$. It is linear in $\sigma'$ if $b\ne\rho$, and
+impossible otherwise. If there is no real pole, choose any $\sigma'\in(\sigma,\sigma+1)$.
+
+Put $d_0=\inf_{\rho\in\mathcal P}|\sigma'-\rho|$. If $d_0<Q'$, the infimum is attained, since
+the closed disc about $\sigma'$ of any radius strictly between $d_0$ and $Q'$ is compact in
+$\re s>\beta$. If $d_0\ge Q'$, take any pole $\rho_0\in\mathcal P$. If $d_0<Q'$ and all
+nearest poles are nonreal, take one of them as $\rho_0$. In both cases
+$\sigma'-\re\rho_0<\min(d_0,Q')$. Choose a compact interval of positive length about $\im\rho_0$
+on which $|\sigma'+iy-\rho_0|<r$ for some fixed $r<\min(d_0,Q')$. The closed
+$r$-neighbourhood of this vertical segment is compact in $\re s>\beta$, so it contains only
+finitely many competing poles. As in Lemma~\ref{lem:pole}, distinct poles have the same
+distance from $\sigma'+iy$ for at most one $y$, since their real parts are smaller than
+$\sigma'$. Choose $\omega$ in the interval outside these finitely many values. Then the
+nearest pole to $z=\sigma'+i\omega$ is unique and lies at a distance
+$\tilde d<\min(d_0,Q')$. A slightly larger closed disc of radius less than $Q'$ about $z$
+is compact in $\re s>\beta$, so there is a radius $R$ with
+$\tilde d<R<\min(d_0,Q')$ on which the two Cauchy estimates of Lemma~\ref{lem:pole}
+apply after subtracting the principal part at the nearest pole to $z$. The same phase choice
+gives the claimed lower bound.
+
+Otherwise the nearest point is a real point $\rho_0$, unique by the choice of $\sigma'$, with residue $a>0$; then
+$d_0=\sigma'-\rho_0<\sigma'-\beta=Q'$, as $\rho_0>\beta$. Take
+$\omega=0$, $\phi_N=0$ and $\tilde d=d_0$. A closed disc about $\sigma'$ of radius strictly between
+$d_0$ and $Q'$ is compact in $\re s>\beta$ and contains only finitely many poles. Uniqueness of the
+nearest pole now gives $R_1$ with $d_0<R_1<Q'$ such that $M_F(s)-a/(s-\rho_0)$ is holomorphic in
+$|s-\sigma'|<R_1$.
+As in the proof of Lemma~\ref{lem:pole}, Cauchy's inequalities give
+$\int_0^\infty F(e^t)K'_N(t)\,dt=a\,d_0^{-N-1}+r_N$ with $|r_N|\le CR^{-N}$ for some $R\in(d_0,R_1)$. So the
+integral in the lemma is $2a\,d_0^{-N-1}+2r_N\ge a\,d_0^{-N-1}$ for all large $N$.
+\end{proof}
+
+\begin{theorem}\label{tw:thm:excursion}
+Let $q,d$ be as in Section~\ref{tw:sec:sum}, let $\tfrac12\le\beta<1$ and $\delta>0$, and suppose that the
+set $\mathcal P$ of points of $\Theta_{q,d}$ with real part greater than $\beta$ is nonempty and that
+$n(\rho)>n'(\rho)$ at its real points. Then there is $T_0$ such that for every $T\ge T_0$ there is
+$t\in[T,(1+\delta)T]$ with $E_{q,d}(e^{t})>e^{\beta t}$.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{tw:lem:mellin}, $F=E_{q,d}$ satisfies the hypotheses of Lemma~\ref{tw:lem:pole}. The residue
+at a real point $\rho\in(\beta,1)$ is $(n(\rho)-n'(\rho))/(\phi(q)\rho(1-\rho))>0$. We may assume $\delta\le1$, since the conclusion for $\min(\delta,1)$ implies it for $\delta$. Choose $\sigma>2$ with
+$(2-\beta)/(\sigma-\beta)\le\delta^{2}/512$, and take $\sigma'$ from Lemma~\ref{tw:lem:pole}. Since
+$\sigma'>\sigma$, the condition of Lemma~\ref{lem:local} also holds for $Q'=\sigma'-\beta$. The proof of
+Theorem~\ref{thm:excursion} now applies verbatim, with $E_{q,d}$, $C_\lambda$, $\sigma'$, $Q'$ and $\tilde d<Q'$ in place
+of $E$, $C_{\rm triv}$, $\sigma$, $Q$ and $d$; the letter $d$ keeps its meaning as the prime of Section~\ref{tw:sec:sum}.
+\end{proof}
+
+\subsection{The choice of the prime \texorpdfstring{$d$}{d}}\label{tw:sec:choiced}
+To use Theorem~\ref{tw:thm:excursion} for a zero of an untwisted
+$L(s,\psi)$, it suffices to choose $d$ so that every twisted $L$-function
+is nonzero at the target zero and at every real point of $(\beta,1)$.
+The first condition gives a pole at the target, and the second makes
+the residue at every real pole in that interval positive.
+
+\begin{lemma}\label{tw:lem:choiced}
+Let $q$ be divisible by $8$, let $a$ be an invertible class modulo $q$ with $a\equiv7\pmod8$, let
+$\tfrac12<\beta<1$ and $H\ge1$. Then there is a prime $d\equiv a\pmod q$ such that no $L(s,\psi\chi_d)$,
+with $\psi$ a character modulo $q$, has a zero in the box $\re s\ge\beta$, $|\im s|\le H$.
+\end{lemma}
+The proof, at the end of this subsection, rests on Proposition~\ref{tw:cd:count}.
+
+\subsubsection*{Theta series}
+Fix $j\in\{0,1\}$ and put $w(z)=z^je^{-\pi z^2}$ for $z>0$. For $\alpha\in[0,2]$ there is $D_\alpha$ with
+$w(z)\le D_\alpha z^{-\alpha}$ for all $z>0$, since $w\le1$ on $(0,1]$ and $w$ decays faster than any power. For $\re s>-j$ put
+$\Gamma_j(s)=\int_0^\infty w(z)z^{s}\,dz/z=\frac12\pi^{-(s+j)/2}\Gamma(\frac{s+j}2)$. It has no zeros, and
+$|\Gamma_j(s)|\le\Gamma_j(\re s)$ there. For a function $c$ on the positive integers with $|c|\le1$ let
+\[
+ \theta_c(u)=u^{1/2}\sum_{n\ge1}c(n)\,w(nu)\qquad(u>0).
+\]
+For $0<u\le1$, the bound $\sum_n w(nu)\le u^{-1}\int_0^\infty w(z)\,dz+1$ follows by
+comparing the increasing and decreasing parts of the unimodal function $w$ with integrals, with at most one term
+bounded by $\sup w\le1$. For $u\ge1$, we have $u^{1/2}w(nu)\ll e^{-(nu)^2}$, since
+$(nu)^{j+1/2}e^{-(\pi-1)(nu)^2}$ is bounded. Summing the latter bound gives $O(e^{-u^2})$,
+because $\sum_{n\ge1}e^{-(n^2-1)u^2}\le\sum_{n\ge1}e^{-(n^2-1)}$. Thus there is $A_0$ with
+\begin{equation}\label{tw:cd:thetabd}
+ |\theta_c(u)|\le A_0u^{-1/2}\quad(0<u\le1),\qquad |\theta_c(u)|\le A_0e^{-u^2}\quad(u\ge1).
+\end{equation}
+By absolute convergence, for $\re s>1$,
+\begin{equation}\label{tw:cd:mellin}
+ \int_0^\infty\theta_c(u)\,u^{s-1/2}\,\frac{du}u=\Gamma_j(s)\sum_{n\ge1}c(n)n^{-s}.
+\end{equation}
+Let $\chi$ be a primitive nonprincipal character modulo $r$ with $\chi(-1)=(-1)^j$. Then
+$\theta_\chi(u)=\varepsilon_\chi\,\theta_{\bar\chi}(1/(ru))$ with $|\varepsilon_\chi|=1$ \cite[Ch.~9]{Dav}. (There the theta
+functions are $\sum_{n\in\mathbf Z}\chi(n)n^je^{-\pi n^2x/r}$ with $x=ru^2$, and the Gauss sum
+$\tau(\chi)=\sum_{a\bmod r}\chi(a)e^{2\pi ia/r}$ has $|\tau(\chi)|=r^{1/2}$.) Since
+$\theta_{\bar\chi}=\overline{\theta_\chi}$, we get $|\theta_\chi(u)|=|\theta_\chi(1/(ru))|$. By \eqref{tw:cd:thetabd}, $\theta_\chi$
+decays rapidly at both ends. So the left side of \eqref{tw:cd:mellin} is entire, equals $\Gamma_j(s)L(s,\chi)$, and is
+bounded on vertical strips. The substitution $u\mapsto1/(ru)$ preserves $du/u$, so for $T\ge r^{1/2}$
+\begin{equation}\label{tw:cd:half}
+ \int_0^\infty|\theta_\chi(u)|\,\frac{du}u=2\int_{r^{-1/2}}^\infty|\theta_\chi(u)|\,\frac{du}u
+ \le2\int_{1/T}^\infty|\theta_\chi(u)|\,\frac{du}u .
+\end{equation}
+Write $\mu\chi$ for $n\mapsto\mu(n)\chi(n)$, and put
+$J(\chi,T)=\int_{1/T}^\infty\bigl(|\theta_\chi(u)|+|\theta_{\mu\chi}(u)|\bigr)\,du/u$.
+
+\begin{lemma}[A zero forces a large theta integral]\label{tw:cd:three}
+There is $K=K(j)$ with the following property. Let $\eta>0$, $T\ge1$, and let $\chi$ be primitive and nonprincipal modulo
+$r\le T^2$, with $\chi(-1)=(-1)^j$ and $J(\chi,T)\le T^{2\eta}$. If $L(s_0,\chi)=0$ with $\frac12+9\eta\le\re s_0\le2$,
+then $|\Gamma_j(s_0)|^2\le KT^{-2\eta}$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal M(s)=\int_{1/T}^\infty\theta_{\mu\chi}(u)u^{s-1/2}\,du/u$. By \eqref{tw:cd:thetabd} it is entire, and on
+$\re s=\sigma$ we have $|\mathcal M(s)|\le\int_{1/T}^\infty|\theta_{\mu\chi}(u)|u^{\sigma-1/2}du/u$. Put
+\[
+  \mathcal F(s)=\Gamma_j(s)^2-\Gamma_j(s)L(s,\chi)\,\mathcal M(s).
+\]
+It is holomorphic in $\re s>0$ and bounded on the closed strip $S=\{\frac12\le\re s\le2\}$. (It is not entire:
+$\Gamma_j^2$ has poles at $s=-j-2m$.) Let $G=\max_{1/2\le\sigma\le2}\Gamma_j(\sigma)$.
+
+On $\re s=\frac12$: by \eqref{tw:cd:mellin} and \eqref{tw:cd:half}, $|\Gamma_j(s)L(s,\chi)|\le2J(\chi,T)$, and
+$|\mathcal M(s)|\le J(\chi,T)$. So $|\mathcal F(s)|\le G^2+2T^{4\eta}$.
+
+On $\re s=2$: $\sum_n\mu(n)\chi(n)n^{-s}=1/L(s,\chi)$, so by \eqref{tw:cd:mellin}
+\[
+ \Gamma_j(s)^2=\Gamma_j(s)L(s,\chi)\int_0^\infty\theta_{\mu\chi}(u)\,u^{s-1/2}\,\frac{du}u .
+\]
+Hence
+\[
+  \mathcal F(s)=\Gamma_j(s)L(s,\chi)\int_0^{1/T}\theta_{\mu\chi}(u)\,u^{s-1/2}\,\frac{du}u .
+\]
+Here $|\Gamma_j(s)L(s,\chi)|\le\Gamma_j(2)\zeta(2)$, and by \eqref{tw:cd:thetabd} the integral is at most
+$\int_0^{1/T}A_0u\,du/u=A_0/T$.
+
+Put $K=G^2+2+\Gamma_j(2)\zeta(2)A_0$ and $a=KT^{4\eta}$. Then $|\mathcal F|\le a$ on $\re s=\frac12$ and $|\mathcal F|\le a/T$ on $\re s=2$.
+We show the three-lines bound $|\mathcal F(s)|\le aT^{-\varkappa}$ for $\re s=\frac12+\frac32\varkappa$, $0\le\varkappa\le1$. For
+$\epsilon>0$ let
+\[
+  g(s)=a^{-1}\,\mathcal F(s)\,T^{\frac23(s-\frac12)}e^{\epsilon s^2}.
+\]
+On the two lines, $|g|\le e^{\epsilon(4-t^2)}\le e^{4\epsilon}$, where $t=\im s$. In $S$, $g\to0$ as $|t|\to\infty$. By the
+maximum principle on rectangles, $|g|\le e^{4\epsilon}$ on $S$. Letting $\epsilon\to0$ gives the bound.
+
+Finally $L(s_0,\chi)=0$ gives $\mathcal F(s_0)=\Gamma_j(s_0)^2$, and $\varkappa_0=\frac23(\re s_0-\frac12)\ge6\eta$. So
+$|\Gamma_j(s_0)|^2\le aT^{-6\eta}=KT^{-2\eta}$.
+\end{proof}
+
+\subsubsection*{Jacobi symbols}
+For $n\ge1$ let $n^\circ$ be its odd part, and let $(\cdot\,|\,m)$ be the Jacobi symbol for odd $m\ge1$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $d\equiv7\pmod8$ is prime, then $\chi_d(n)=(-d\,|\,n^\circ)$ for all $n\ge1$. Indeed $(2/d)=1$, and for odd $m$
+ reciprocity gives $(m/d)=(-1)^{(m-1)/2}(d\,|\,m)=(-d\,|\,m)$, since $d\equiv3\pmod4$ \cite[Ch.~5]{IR}. Both sides vanish
+ when $d\mid n$.
+\item For odd $r\ge1$, $v\mapsto(-v\,|\,r)$ is $(-1\,|\,r)$ times a character modulo $r$. That character is principal only if
+ $r$ is a square. If $p^e\,\|\,r$ with $e$ odd, take $v$ a non-residue modulo $p$ with $v\equiv1$ modulo $r/p^e$; then
+ $(v\,|\,r)=-1$.
+\end{enumerate}
+For $v\ge1$ and $|c|\le1$ put $c_v(n)=c(n)(-v\,|\,n^\circ)$.
+
+\begin{lemma}[Mean value]\label{tw:cd:mean}
+For $j\in\{0,1\}$ and $0<\eta\le1$ there is $C=C(j,\eta)$ such that for $T\ge1$, $X\le T^2$ and every $c$ with $|c|\le1$,
+\[
+ \sum_{1\le v\le X}\int_{1/T}^\infty|\theta_{c_v}(t)|\,\frac{dt}t\le C\,T^{2+\eta}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $S(t)=\sum_{v\le X}|\theta_{c_v}(t)|^2$. Expanding the square and using $(-v|n^\circ)(-v|m^\circ)=(-v|n^\circ m^\circ)$,
+\[
+ S(t)=t\sum_{n,m\ge1}c(n)\overline{c(m)}\,w(nt)w(mt)\sum_{v\le X}(-v\,|\,n^\circ m^\circ).
+\]
+If $n^\circ m^\circ$ is a square, which happens exactly when $nm$ or $2nm$ is a square, bound the inner sum by
+$X\le T^2$. Otherwise put $r=n^\circ m^\circ\le nm$ and $\chi_r(v)=(v\,|\,r)$. This is a nonprincipal character.
+Let $\chi^*$ be its inducing primitive character of conductor $r^*\mid r$. Since $\chi^*$ vanishes off the units modulo $r^*$,
+we have $\chi_r(v)=\chi^*(v)\mathbf{1}_{(v,r/r^*)=1}$. Expanding the indicator gives
+\[
+ \sum_{v\le X}(-v\,|\,r)
+ =(-1\,|\,r)\sum_{d\mid r/r^*}\mu(d)\chi^*(d)\sum_{u\le X/d}\chi^*(u).
+\]
+The primitive P\'olya--Vinogradov inequality \cite[Ch.~23]{Dav} bounds each inner sum by $O(\sqrt{r^*}\log(2r^*))$.
+There are $\tau(r/r^*)\le 2\sqrt{r/r^*}$ divisors in the outer sum, giving the bound
+$O(r^{1/2}\log(2r))=O((nm)^{1/2+\eta/4})$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Let $\sum'$ run over the pairs of the first kind, that is, with $nm\in\{b^2,2b^2\}$, and let $\tau(N)$ count the
+  positive divisors of $N$. By $w(z)\le D_\alpha z^{-\alpha}$ they contribute at most
+  $T^2D_\alpha^2t^{1-2\alpha}\sum'(nm)^{-\alpha}$. For $\alpha>\frac12$ we have
+ \[
+  {\textstyle\sum'}(nm)^{-\alpha}\le\sum_{b\ge1}\bigl(\tau(b^2)b^{-2\alpha}+\tau(2b^2)(2b^2)^{-\alpha}\bigr)<\infty
+ \]
+ by the divisor bound $\tau(N)\ll_\epsilon N^\epsilon$ for every $\epsilon>0$, taking $\epsilon<\alpha-\tfrac12$.
+ Take $\alpha=\frac12+\eta$ for $t\le1$ and $\alpha=\frac32$ for $t>1$.
+\item For the other pairs use $\alpha=\frac32+\frac\eta2$. They contribute
+ \[
+  O\Bigl(t^{-2-\eta}\sum_{n,m}(nm)^{-1-\eta/4}\Bigr)=O(t^{-2-\eta}).
+ \]
+\end{enumerate}
+For $1/T\le t\le1$ we have $t^{-2-\eta}\le T^{2-\eta}t^{-2\eta}$. Hence $S(t)\ll T^2t^{-2\eta}$ for $1/T\le t\le1$ and
+$S(t)\ll T^2t^{-2}$ for $t\ge1$. By Cauchy--Schwarz, $\sum_{v\le X}|\theta_{c_v}(t)|\le(XS(t))^{1/2}\le TS(t)^{1/2}$. So the
+left side of the lemma is
+\[
+ \ll T^2\Bigl(\int_{1/T}^1t^{-\eta}\frac{dt}t+\int_1^\infty t^{-1}\frac{dt}t\Bigr)\le T^2\bigl(T^\eta/\eta+1\bigr).\qedhere
+\]
+\end{proof}
+
+\begin{proposition}[Few bad primes]\label{tw:cd:count}
+Let $\xi$ be a character modulo $q$, $\eta\in(0,\frac1{18}]$ and $H\ge1$. The number of primes $d\le x$ with $d\equiv7\pmod8$,
+$d\nmid q$, such that $L(s,\xi\chi_d)$ vanishes at some $s$ with $\re s\ge\frac12+9\eta$, $|\im s|\le H$, is $O(x^{1-\eta/2})$.
+\end{proposition}
+
+\begin{proof}
+Let $\psi$ be the primitive character modulo $M\mid q$ inducing $\xi$, and let $j\in\{0,1\}$ with $(-1)^j=-\psi(-1)$.
+
+Let $d$ be a bad prime and put $\chi=\psi\chi_d$. Since $d\nmid M$, $\chi$ is a character modulo $Md$ with
+$\chi(-1)=(-1)^j$ (because $\chi_d(-1)=-1$). It is primitive: if it were induced from a modulus $M'd'$ with $M'\mid M$,
+$d'\mid d$, $M'd'<Md$, then restricting to $n\equiv1\pmod M$, or to $n\equiv1\pmod d$, would show that $\chi_d$ or $\psi$
+is imprimitive \cite[Ch.~5]{Dav}. In particular $\chi$ is nonprincipal.
+
+$L(s,\xi\chi_d)$ and $L(s,\chi)$ differ by finitely many factors $1-\chi(p)p^{-s}$, which do not vanish in $\re s>0$. So
+$L(s_0,\chi)=0$ for some $s_0$ with $\frac12+9\eta\le\re s_0$ and $|\im s_0|\le H$. Also $\re s_0\le1$, by the Euler
+product.
+
+Let $T=(Mx)^{1/2}$, so $Md\le T^2$. Let $c_*=\min|\Gamma_j|$ over $[\frac12,1]\times[-H,H]$, which is positive. Once $x$
+is so large that $KT^{-2\eta}<c_*^2$, Lemma~\ref{tw:cd:three} gives $J(\chi,T)>T^{2\eta}$. By the Jacobi symbol facts,
+$\theta_\chi=\theta_{c_d}$ with $c=\psi$, and $\theta_{\mu\chi}=\theta_{c'_d}$ with $c'=\mu\psi$. Summing over the bad $d\le x$
+and applying Lemma~\ref{tw:cd:mean} to $c$ and $c'$, with $X=x\le T^2$,
+\[
+ \#\{\text{bad }d\le x\}\cdot T^{2\eta}<2CT^{2+\eta}.
+\]
+Hence $\#\{\text{bad }d\le x\}<2C(Mx)^{1-\eta/2}$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{tw:lem:choiced}]
+We prove more: for each character $\xi$ modulo $q$ and each $\eta\in(0,\frac1{18}]$, the primes $d\le x$ with $d\equiv7\pmod8$,
+$d\nmid q$, for which $L(s,\xi\chi_d)$ has a zero with $\re s\ge\frac12+9\eta$ and $|\im s|\le H$, number $O(x^{1-\eta/2})$
+(Proposition~\ref{tw:cd:count}). Given this, take $\eta=\min(\frac1{18},(\beta-\frac12)/9)$, so that $\frac12+9\eta\le\beta$.
+Every prime $d\equiv a\pmod q$ satisfies $d\equiv7\pmod8$ and $d\nmid q$. If every such $d$ were bad for some $\psi$ modulo
+$q$, then $\#\{d\le x:d\equiv a\}\le\sum_\psi O(x^{1-\eta/2})=O(x^{1-\eta/2})$, and by partial summation
+$\sum_{d\equiv a\,(q)}1/d$ would converge, contradicting the divergence of the reciprocal-prime sum
+in a reduced arithmetic progression \cite[Ch.~4]{Dav}.
+\end{proof}
+
+\subsection{The twisted criterion}\label{tw:sec:criterion}
+\begin{theorem}\label{tw:thm:criterion}
+Let $q$ be a positive multiple of $8$, and let $a$ be an invertible class
+modulo $q$ with $a\equiv7\pmod8$. Fix $\beta>\tfrac12$. Suppose that for
+every prime $d\equiv a\pmod q$ one has $E_{q,d}(X)\le X^\beta$ for all
+sufficiently large $X$. Then $L(\rho,\psi)\ne0$ for every character
+$\psi$ modulo $q$ and every $\rho\ne1$ with $\re\rho>\beta$.
+\end{theorem}
+\begin{proof}
+Suppose $L(\rho_*,\psi_1)=0$ for some character $\psi_1$ modulo $q$ and some $\rho_*\ne1$ with $\re\rho_*>\beta$.
+The Euler product gives $\re\rho_*\le1$, so $\beta<1$. By Lemma~\ref{tw:lem:choiced},
+choose a prime $d\equiv a\pmod q$ such that no $L(s,\psi\chi_d)$ has a zero
+with $\re s\ge\beta$ and $|\im s|\le|\im\rho_*|+1$.
+Then $n(\rho_*)\ge1$ and $n'(\rho_*)=0$, so $\Theta_{q,d}$ contains
+$\rho_*$ with $\re\rho_*>\beta$. At a real $\rho\in(\beta,1)$ lying in
+$\Theta_{q,d}$ we have $n'(\rho)=0<n(\rho)$. Theorem~\ref{tw:thm:excursion}
+with $\delta=1$ gives, for all large $T$, a point $t\in[T,2T]$ with
+$E_{q,d}(e^t)>e^{\beta t}$. This contradicts the hypothesis once $T$
+is sufficiently large.
+\end{proof}
+
+\begin{corollary}[The generalized Riemann hypothesis]\label{tw:cor:grh}
+Suppose that for every $q$ in a set of moduli containing a multiple of
+every positive integer, each divisible by $8$, some invertible class
+$a\equiv7\pmod8$ satisfies the hypothesis of
+Theorem~\ref{tw:thm:criterion} for every $\beta>\tfrac12$.
+Then for every Dirichlet character $\chi$ every zero of $L(s,\chi)$
+with $0<\re s<1$ has real part $\tfrac12$.
+\end{corollary}
+\begin{proof}
+Let $\chi$ have modulus $N$ and be induced by the primitive character $\chi^*$. Choose a modulus $q$ of the set
+with $N\mid q$, and let $\psi$ be the character modulo $q$ induced by $\chi^*$. The Euler products give
+\[
+ L(s,\chi)=L(s,\chi^*)\prod_{p\mid N}(1-\chi^*(p)p^{-s}),\qquad
+ L(s,\psi)=L(s,\chi^*)\prod_{p\mid q}(1-\chi^*(p)p^{-s}).
+\]
+The finite factors are nonzero in $\re s>0$, so the three functions have the same zeros there. If they had a zero
+$\rho$ in the critical strip with $\re\rho>\tfrac12$, choose
+$\tfrac12<\beta<\re\rho$ and apply Theorem~\ref{tw:thm:criterion} to
+$\psi$ at $\rho$. This excludes such a zero. If $\chi^*$ has conductor
+one, the symmetry of the nontrivial zeta zeros gives the left-half
+exclusion. Otherwise, in the critical strip the functional equation of
+the primitive completed function \cite[Ch.~9]{Dav} sends a zero $\rho$ of
+$L(s,\chi^*)$ to the zero $1-\rho$ of $L(s,\overline{\chi^*})$, since the completion factors have
+no poles or zeros there. The same right-half exclusion for $\overline{\chi^*}$ rules out
+$\re\rho<\tfrac12$.
+\end{proof}
+
+
+\section{Proof of the Riemann hypothesis}\label{sec:proof}
+
+\begin{theorem}[The one-sided bound]\label{n:thm:onesided}
+Let $q_0$ be a positive multiple of $18480$, let $d\equiv q_0/2-1\pmod{q_0}$ be a prime, and let $\varepsilon>0$.
+Then $E_{q_0,d}(X)\le X^{1/2+\varepsilon}$ for all sufficiently large $X$.
+\end{theorem}
+\begin{proof}
+This is \cite[Theorem~6.1]{GRHvthreeb}, proved in Part~II there.
+\end{proof}
+
+\begin{theorem}[The Riemann hypothesis and the generalized Riemann hypothesis]\label{n:thm:main}
+Every nontrivial zero of the Riemann zeta function has real part $\tfrac12$. For every Dirichlet character
+$\chi$, every zero of $L(s,\chi)$ with $0<\re s<1$ has real part $\tfrac12$.
+\end{theorem}
+\begin{proof}
+Let $q_0$ be a positive multiple of $18480$, and let $a$ be the class of $q_0/2-1$ modulo $q_0$. Then $8\mid q_0$.
+Since $16\mid q_0$, we have $q_0/2\equiv0\pmod8$, so $a\equiv7\pmod 8$. The class $a$ is invertible, because a
+prime dividing $q_0$ and $q_0/2-1$ would divide $q_0/2$ and $q_0/2-1$, or would be $2$, which does not divide
+the odd number $q_0/2-1$. For every $\beta>\tfrac12$,
+Theorem~\ref{n:thm:onesided} with $\varepsilon=\beta-\tfrac12$ gives the
+bound in Theorem~\ref{tw:thm:criterion}. The moduli $q_0$ include a
+multiple of every positive integer, so Corollary~\ref{tw:cor:grh} gives
+the generalized Riemann hypothesis. For $\zeta$, take the principal
+character modulo $q_0$. Its extra Euler factors have no zeros in
+$\re s>0$. At a zero $\rho$ of $\zeta$ with
+$\re\rho>\tfrac12$, we have $\rho\ne1$ and can choose
+$\tfrac12<\beta<\re\rho$. Theorem~\ref{tw:thm:criterion} then gives a
+contradiction. Symmetry of the nontrivial zeros gives the Riemann
+hypothesis.
+\end{proof}
+
+
+\section{Consequences}\label{sec:consequences}
+
+Throughout this section we use Theorem~\ref{thm:RH}: every nontrivial
+zero has the form
+$\rho=\tfrac12+i\gamma$ with $\gamma$ real, and then
+$\rho(1-\rho)=\tfrac14+\gamma^{2}>0$.
+
+\begin{proposition}\label{prop:global}
+For $X\ge2$,
+\[
+ |E(X)-\log2\pi|\le\bigl(2+\gE-\log4\pi\bigr)\sqrt X+\tfrac14X^{-2}.
+\]
+The coefficient of $\sqrt X$ is best possible:
+\[
+ \limsup_{X\to\infty}\frac{E(X)-\log2\pi}{\sqrt X}=2+\gE-\log4\pi .
+\]
+\end{proposition}
+\begin{proof}
+In the explicit formula \eqref{eq:explicit} we have $|X^{\rho}|=\sqrt X$
+and $\rho(1-\rho)>0$, so by \eqref{eq:sum-rho} the sum over $\rho$ is at
+most $(2+\gE-\log4\pi)\sqrt X$ in absolute value. The sum over $k$ in
+\eqref{eq:explicit} has absolute value at most
+$\tfrac16\sum_{k\ge1}X^{-2k}=X^{-2}/(6(1-X^{-2}))\le\tfrac29X^{-2}
+<\tfrac14X^{-2}$ for $X\ge2$. This proves the inequality.
+
+For the second assertion write $X=e^{t}$ and
+$c_\gamma=(\tfrac14+\gamma^{2})^{-1}$, where $\gamma$ runs over the
+ordinates of the zeros, with multiplicity. Then
+$\sum_\gamma c_\gamma=2+\gE-\log4\pi$ and
+\[
+ \frac{E(e^{t})-\log2\pi}{e^{t/2}}=\sum_\gamma c_\gamma e^{i\gamma t}+O(e^{-5t/2}).
+\]
+The sum is real, and it is at most $\sum_\gamma c_\gamma$, so the upper
+limit is at most $\sum_\gamma c_\gamma$. Let $0<\varepsilon<1$ and
+choose a finite set $\Gamma$ of ordinates with
+$\sum_{\gamma\notin\Gamma}c_\gamma<\varepsilon$. Let $k$ be the number of elements of $\Gamma$, and let $q,L\ge1$ be
+integers. Among the $q^{k}+1$ points of $[0,1)^{k}$ whose coordinates are
+the fractional parts of $jL\gamma/(2\pi)$, $\gamma\in\Gamma$, for
+$j=0,1,\ldots,q^{k}$, two lie in the same one of the $q^{k}$ cubes of side
+$1/q$ into which $[0,1)^{k}$ is divided; if they belong to $j<j'$, then
+$n=(j'-j)L\ge L$, and $n\gamma/(2\pi)$ is within $1/q$ of an integer for
+every $\gamma\in\Gamma$. For $q\ge1/\varepsilon$
+and $t=n$ we get $|e^{i\gamma t}-1|\le2\pi\varepsilon$ for
+$\gamma\in\Gamma$, and hence
+\[
+ \sum_\gamma c_\gamma e^{i\gamma t}
+   \ge(1-2\pi\varepsilon)\sum_{\gamma\in\Gamma}c_\gamma-\varepsilon
+   \ge\sum_\gamma c_\gamma-(2\pi+2)\varepsilon ,
+\]
+because $\sum_\gamma c_\gamma<1$. Since $t$ is arbitrarily large and
+$\varepsilon$ is arbitrary, the upper limit is at least
+$\sum_\gamma c_\gamma$.
+\end{proof}
+
+A weighted second difference of $E$ at $x$, $\sqrt2\,x$ and $2x$ gives a
+centred sum over the prime powers in $(x,2x]$.
+
+\begin{proposition}\label{prop:dyadic}
+Let $\alpha=\sqrt2$, and let $w(u)=\alpha(1-1/u)$ for $1<u\le\alpha$,
+$w(u)=2/u-1$ for $\alpha<u\le2$. Then for $x\ge2$
+\[
+ \sum_{x<p\le2x}(\log p)\,w(p/x)
+   =\Bigl(1-\frac1{\sqrt2}\Bigr)(\log2)\,x+O(\sqrt x).
+\]
+\end{proposition}
+\begin{proof}
+Put $H(x)=E(\alpha^{2}x)-(\alpha+1)E(\alpha x)+\alpha E(x)$. We compute
+$H$ in two ways.
+
+First, from the definition \eqref{eq:E}. The term of $E(y)$ belonging to
+an integer $n$ is $\Lambda(n)\max(y/n-1,0)$. If $n\le x$ it equals
+$\Lambda(n)(y/n-1)$ at the three arguments
+$y=\alpha^{2}x,\alpha x,x$, and its contribution to $H$ vanishes because
+$\alpha^{2}-(\alpha+1)\alpha+\alpha=0$ and $1-(\alpha+1)+\alpha=0$. If
+$x<n\le\alpha x$ then, with $u=n/x$, it contributes
+$\Lambda(n)\bigl((\alpha^{2}/u-1)-(\alpha+1)(\alpha/u-1)\bigr)
+=\Lambda(n)\,\alpha(1-1/u)$. If $\alpha x<n\le2x$ it contributes
+$\Lambda(n)(2/u-1)$. The terms $(1+\gE)y$ cancel for the same reason as
+before, and
+\[
+ -\alpha^{2}x\log(\alpha^{2}x)+(\alpha+1)\alpha x\log(\alpha x)-\alpha x\log x
+   =-\alpha(\alpha-1)(\log\alpha)\,x .
+\]
+Since $\alpha(\alpha-1)\log\alpha=(1-\tfrac1{\sqrt2})\log2$,
+\[
+ H(x)=\sum_{x<n\le2x}\Lambda(n)\,w(n/x)-\Bigl(1-\frac1{\sqrt2}\Bigr)(\log2)\,x .
+\]
+Here $0\le w\le1$, and the prime powers $p^{j}\le2x$ with $j\ge2$
+contribute at most $\psi(2x)-\vartheta(2x)\le c_1\sqrt{2x}$ by
+Lemma~\ref{lem:cheb}.
+
+Second, from the explicit formula \eqref{eq:explicit}. The constant
+$\log2\pi$ cancels, and
+\[
+ H(x)=\sum_\rho\frac{(\alpha^{\rho}-1)(\alpha^{\rho}-\alpha)}{\rho(1-\rho)}\,x^{\rho}
+   -\sum_{k\ge1}\frac{(\alpha^{-2k}-1)(\alpha^{-2k}-\alpha)}{2k(2k+1)}\,x^{-2k}.
+\]
+By Theorem~\ref{thm:RH}, $|x^{\rho}|=\sqrt x$ and
+$|\alpha^{\rho}|=2^{1/4}$, so by \eqref{eq:sum-rho} the first sum is at
+most $(2^{1/4}+1)(2^{1/4}+\sqrt2)(2+\gE-\log4\pi)\sqrt x$ in absolute
+value, and the second is $O(x^{-2})$. Comparing the two expressions
+for $H$ proves the proposition.
+\end{proof}
+
+
+
+\subsection{Primes in progressions}\label{sec:consequences-progressions}
+Corollary~\ref{tw:cor:grh} and Theorem~\ref{n:thm:onesided} give the generalized Riemann hypothesis for Dirichlet $L$-functions.
+The arguments of this section then extend to every primitive character. Let $\chi$ be a primitive character
+modulo $q>1$ with $\chi(-1)=(-1)^{\kappa}$, $\kappa\in\{0,1\}$, and put
+\[
+ E_\chi(X)=\sum_{n\le X}\chi(n)\Lambda(n)\Bigl(\frac Xn-1\Bigr)+\frac{L'}{L}(1,\chi)\,X\qquad(X\ge1),
+\]
+\[
+ C(\chi)=\log\frac q\pi+\frac{\Gamma'}{\Gamma}\Bigl(\frac{1+\kappa}2\Bigr)+2\re\frac{L'}{L}(1,\chi).
+\]
+
+\begin{lemma}\label{tw:lem:explicit-chi}
+There is a constant $b_\chi$ such that for every $X\ge1$
+\[
+ E_\chi(X)=b_\chi+(1-\kappa)\log X+\sum_{\rho}\frac{X^{\rho}}{\rho(1-\rho)}
+   -\sum_{\substack{m\ge1\\ m\equiv\kappa\ (2)}}\frac{X^{-m}}{m(m+1)} .
+\]
+Here $\rho$ runs over the nontrivial zeros of $L(s,\chi)$ with multiplicity, and
+$\sum_\rho|\rho(1-\rho)|^{-1}<\infty$. If every $\rho$ has real part $\tfrac12$, then
+$\sum_\rho(\rho(1-\rho))^{-1}=\sum_\rho|\rho|^{-2}=C(\chi)$.
+\end{lemma}
+\begin{proof}
+For $\re s>1$, as in Lemma~\ref{lem:mellin},
+\[
+ \int_1^\infty E_\chi(X)X^{-s-1}dX=\frac{N(s)}{s(s-1)},\qquad N(s)=-\frac{L'}{L}(s,\chi)+s\,\frac{L'}{L}(1,\chi),
+\]
+and $N(1)=0$, so there is no pole at $s=1$. The partial-fraction expansion
+\[
+ -\frac{L'}{L}(s,\chi)=\tfrac12\log\frac q\pi+\tfrac12\frac{\Gamma'}{\Gamma}\Bigl(\frac{s+\kappa}2\Bigr)-B(\chi)
+   -\sum_\rho\Bigl(\frac1{s-\rho}+\frac1\rho\Bigr),
+\qquad \re B(\chi)=-\sum_\rho\re\frac1\rho ,
+\]
+holds by \cite[Ch.~12]{Dav}, together with the series \eqref{eq:digamma}. The trivial zeros of $L(s,\chi)$
+are simple, at $s=-m$ with $m\ge0$ and $m\equiv\kappa\pmod 2$ \cite[Ch.~9]{Dav}. The poles of
+$N(s)/(s(s-1))$ are therefore:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item at a nontrivial zero $\rho$ of multiplicity $h$, with residue $h/(\rho(1-\rho))$;
+\item at $s=-m$ with $m\ge1$ and $m\equiv\kappa\pmod 2$, with residue $-1/(m(m+1))$;
+\item at $s=0$: a double pole with principal part $s^{-2}+(\text{const})s^{-1}$ if $\kappa=0$, and at most a simple
+pole if $\kappa=1$.
+\end{enumerate}
+For exact inversion, write $\Psi=\Gamma'/\Gamma$ and use \eqref{eq:digamma} in the form
+\[
+ \tfrac12\Psi\Bigl(\frac{s+\kappa}{2}\Bigr)
+ =c_\kappa-\frac{1-\kappa}{s}
+ +\sum_{\substack{m\ge1\\m\equiv\kappa\ (2)}}\Bigl(\frac1m-\frac1{s+m}\Bigr).
+\]
+Substitute this and the zero expansion into $N(s)/(s(s-1))$. For each nonzero
+trivial or nontrivial zero $z$, partial fractions give
+\[
+ -\frac{1/(s-z)+1/z}{s(s-1)}
+ =\frac{1}{z(1-z)}\Bigl(\frac1{s-z}-\frac1{s-1}\Bigr).
+\]
+The term at $0$ uses $-1/[s^2(s-1)]=s^{-2}+s^{-1}-(s-1)^{-1}$.
+The remaining constant and linear numerator terms give only multiples of $s^{-1}$ and
+$(s-1)^{-1}$. Thus the exact transform is
+\[
+ \frac{b_\chi}{s}+\frac{1-\kappa}{s^2}
+ +\sum_\rho\frac{1}{\rho(1-\rho)(s-\rho)}
+ -\sum_{\substack{m\ge1\\m\equiv\kappa\ (2)}}\frac{1}{m(m+1)(s+m)}.
+\]
+Here the collected coefficient of $(s-1)^{-1}$ vanishes by $N(1)=0$.
+The sums of the absolute coefficients converge by the zero count below and by
+$\sum_{m\ge1}1/(m(m+1))<\infty$. Termwise Laplace transformation of the
+asserted expansion is therefore justified in $\re s>1$. Uniqueness holds as
+in Lemma~\ref{lem:explicit}, applied separately to real and imaginary parts.
+
+For the sum, evaluate the partial-fraction expansion at $s=1$ and take real parts:
+$\re\bigl(-\tfrac{L'}{L}(1,\chi)\bigr)=\tfrac12\log\frac q\pi+\tfrac12\frac{\Gamma'}{\Gamma}(\frac{1+\kappa}2)
+-\sum_\rho\re\frac1{1-\rho}$. If $\re\rho=\tfrac12$, then $1-\rho=\bar\rho$ and
+$\rho(1-\rho)=|\rho|^2$. Hence $\re(1/\rho)=\re(1/(1-\rho))=\tfrac12|\rho|^{-2}$ and
+$\sum_\rho|\rho|^{-2}=2\sum_\rho\re\frac1{1-\rho}=C(\chi)$. Convergence follows from
+$N(T,\chi)\ll T\log(qT)$ \cite[Ch.~16]{Dav}.
+\end{proof}
+
+\begin{proposition}\label{tw:prop:global}
+For every primitive $\chi$ modulo $q>1$ and $X\ge2$,
+\[
+ \bigl|E_\chi(X)-b_\chi-(1-\kappa)\log X\bigr|\le C(\chi)\sqrt X+X^{-1},
+\]
+and the coefficient of $\sqrt X$ is best possible:
+$\limsup_{X\to\infty}\re\bigl(E_\chi(X)-b_\chi-(1-\kappa)\log X\bigr)/\sqrt X=C(\chi)$.
+\end{proposition}
+\begin{proof}
+By the generalized Riemann hypothesis and Lemma~\ref{tw:lem:explicit-chi}, the absolute value of the sum over
+$\rho$ is at most $C(\chi)\sqrt X$, and the last sum is at most $X^{-1}\sum_m1/(m(m+1))\le X^{-1}$. For the upper limit, write
+$X=e^t$ and $c_\gamma=|\rho|^{-2}>0$. Then the real part of the normalized difference is
+$\re\sum_\gamma c_\gamma e^{i\gamma t}+O(e^{-3t/2})$, and the simultaneous approximation argument in the
+proof of Proposition~\ref{prop:global} applies, with $\sum_\gamma c_\gamma=C(\chi)$ in place of the bound $\sum_\gamma c_\gamma<1$. The error
+term becomes $(2\pi C(\chi)+2)\varepsilon$.
+\end{proof}
+
+\begin{corollary}\label{tw:cor:progression}
+Let $q\ge2$ and $(a,q)=1$. For $X\ge2$ put
+$E^{\mathrm{AP}}_{q,a}(X)=\sum_{n\le X,\,n\equiv a\ (q)}\Lambda(n)(X/n-1)
+ -\phi(q)^{-1}X\log X-c^{\mathrm{AP}}_{q,a}X$,
+with $c^{\mathrm{AP}}_{q,a}$ chosen so that $E^{\mathrm{AP}}_{q,a}(X)/X\to0$. Then
+\[
+ \bigl|E^{\mathrm{AP}}_{q,a}(X)\bigr|\le
+ \frac1{\phi(q)}\Bigl(2+\gE-\log4\pi+\sum_{\chi\ne\chi_0}C(\chi^*)\Bigr)\sqrt X
+ +O_q(\log^{2}X),
+\]
+where $\chi$ runs over the nonprincipal characters modulo $q$ and $\chi^*$ is the primitive character inducing
+$\chi$.
+\end{corollary}
+\begin{proof}
+By orthogonality, the progression sum is the average of the character sums with factors $\bar\chi(a)$.
+Replacing $\chi$ by $\chi^*$ adds
+\[
+ \sum_{p\mid q}\sum_{p^k\le X}\chi^*(p^k)(\log p)(X/p^k-1).
+\]
+Extending the coefficient of $X$ to all $k\ge1$ costs $O_q(1)$, since
+$X\sum_{p^k>X}p^{-k}\le(1-p^{-1})^{-1}$. The terms from $-1$ have total
+absolute value at most $\sum_{p\mid q}(\log p)\lfloor\log X/\log p\rfloor$.
+Thus each character replacement contributes a constant multiple of $X$ plus $O_q(\log(2X))$.
+The primitive character of conductor one contributes $E(X)$ after subtracting the
+$X\log X$ term and adjusting the linear term. For the other primitive characters,
+the centred remainders are $E_{\chi^*}(X)$. Hence for a constant $b$,
+\[
+ E^{\mathrm{AP}}_{q,a}(X)=\frac1{\phi(q)}
+ \left(E(X)+\sum_{\chi\ne\chi_0}\bar\chi(a)E_{\chi^*}(X)\right)
+ +bX+O_q(\log(2X)).
+\]
+Propositions~\ref{prop:global} and~\ref{tw:prop:global} give $E(X)=o(X)$
+and $E_{\chi^*}(X)=o(X)$, so the centring of $E^{\mathrm{AP}}_{q,a}$ is uniquely determined by $b=0$.
+The same bounds and the triangle inequality give the claimed estimate.
+\end{proof}
+
+\subsection{Oscillation in every window}\label{sec:consequences-windows}
+The excursion method gives, conversely, large values in every late window.
+
+\begin{theorem}\label{tw:thm:windows}
+Let $\delta>0$ and $\varepsilon\in(0,\tfrac12)$.
+\begin{enumerate}
+\item[\textup{(a)}] For all large $Y$, the interval $[Y,Y^{1+\delta}]$ contains points $X,X'$ with
+$E(X)>X^{1/2-\varepsilon}$ and $E(X')<-X'^{1/2-\varepsilon}$.
+\item[\textup{(b)}] Let $\chi$ be primitive modulo $q>1$ and put
+$F_\chi(X)=\re\bigl(E_\chi(X)-b_\chi-(1-\kappa)\log X\bigr)$. For all large $Y$, the interval
+$[Y,Y^{1+\delta}]$ contains $X$ with $F_\chi(X)>X^{1/2-\varepsilon}$. If $L(\tfrac12,\chi)\ne0$, it also
+contains $X'$ with $F_\chi(X')<-X'^{1/2-\varepsilon}$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Take $\beta=\tfrac12-\varepsilon$. The proof of Lemma~\ref{lem:local} uses $\beta$ only through the condition
+$(2-\beta)/Q\le\delta^2/512$, and Lemma~\ref{lem:pole} and Theorem~\ref{thm:excursion} use the hypothesis
+$\beta\ge\tfrac12$ only through the existence of a pole with real part greater than $\beta$. Their proofs hold
+for every $0\le\beta<1$ with $(2-\beta)/Q\le\delta^2/512$.
+
+(a) The nontrivial zeros, all of real part $\tfrac12>\beta$, are non-real poles of $M_E$, and $M_E$ has no other
+singularities in $\re s>0$. The proof of Theorem~\ref{thm:excursion}, applied at this $\beta$, gives $X$.
+The function $-E$ has the same poles with opposite residues, and the phases $\phi_N$ in Lemma~\ref{lem:pole}
+absorb the sign. The same proof gives $X'$.
+
+(b) The Mellin transform of $F_\chi$ is $\tfrac12\bigl(\widetilde M_\chi(s)+\overline{\widetilde M_\chi(\bar s)}\bigr)$,
+where $\widetilde M_\chi$ is the transform of $E_\chi-b_\chi-(1-\kappa)\log X$. By the Dirichlet GRH conclusion
+of Theorem~\ref{n:thm:main}, the Mellin transform of $F_\chi$ has poles in $\re s>\beta$ precisely at the zeros
+of $L(s,\chi)$ and of $L(s,\bar\chi)$ in that half-plane, all on $\re s=\tfrac12$. Their residues are positive multiples
+of $1/(\rho(1-\rho))=|\rho|^{-2}$, and the only possible real pole is $s=\tfrac12$.
+The zero-counting formula \cite[Ch.~16]{Dav} gives a nontrivial zero of $L(s,\chi)$, so there is at least one such pole.
+By Proposition~\ref{tw:prop:global}, $F_\chi(X)=O_\chi(\sqrt X)$. Apply Lemma~\ref{tw:lem:pole}, since
+any real pole has positive residue, and use Lemma~\ref{lem:local} as in the proof of
+Theorem~\ref{tw:thm:excursion} to obtain $X$. If $L(\tfrac12,\chi)\ne0$, no pole is real, and the
+same argument applied to $-F_\chi$ gives $X'$.
+\end{proof}
+
+\begin{remark}\label{tw:rem:kp}
+For $\zeta$, part (a) is close to the theorem of Kaczorowski and Pintz \cite[pp.~441--442]{KP}, whose
+windows are $[Y^{1-\varepsilon},Y]$. Part (b) admits a real central pole, which their non-reality hypothesis
+excludes.
+\end{remark}
+
+\subsection{Abelian number fields}\label{sec:consequences-abelian}
+
+A number field $K$ is abelian if $K/\mathbb Q$ is Galois with abelian Galois group. By the Kronecker--Weber
+theorem \cite[Theorem~14.1]{Washington}, an abelian field lies in a cyclotomic field $\mathbb Q(\zeta_m)$; the
+least such $m$ is the conductor $f_K$ of $K$. Identify $\operatorname{Gal}(\mathbb Q(\zeta_{f_K})/\mathbb Q)$ with
+$(\Z/f_K\Z)^\times$, the class of $a$ acting by $\zeta\mapsto\zeta^{a}$. Let $X(K)$ be the set of primitive
+Dirichlet characters $\chi$ whose conductor $f_\chi$ divides $f_K$ and which, as characters of
+$(\Z/f_K\Z)^\times$, are trivial on $\operatorname{Gal}(\mathbb Q(\zeta_{f_K})/K)$. Pullback along the restriction
+map $\operatorname{Gal}(\mathbb Q(\zeta_{f_K})/\mathbb Q)\to\operatorname{Gal}(K/\mathbb Q)$ identifies the character
+group of $\operatorname{Gal}(K/\mathbb Q)$ with $X(K)$ via primitive representatives, so
+$|X(K)|=n_K=[K:\mathbb Q]$ \cite[Chapter~3]{Washington}. For a prime $p\nmid f_K$ and $\chi\in X(K)$, $\chi(p)$ is
+the value of $\chi$ at the Frobenius element $\operatorname{Frob}_p\in\operatorname{Gal}(K/\mathbb Q)$, which is the
+restriction of the class of $p$. We write $d_K$ for the absolute value of the discriminant of $K$.
+
+\begin{theorem}[{Factorization and conductor--discriminant formula; \cite[Theorems~3.11 and~4.3]{Washington}}]\label{ab:thm:factor}
+Let $K$ be an abelian field. Then
+\[
+ \zeta_K(s)=\prod_{\chi\in X(K)}L(s,\chi),\qquad d_K=\prod_{\chi\in X(K)}f_\chi .
+\]
+\end{theorem}
+
+\begin{theorem}[The Riemann hypothesis for abelian fields]\label{ab:thm:RH}
+Let $K$ be an abelian field. Every zero of the Dedekind zeta function $\zeta_K$ with $0<\re s<1$ has real
+part $\tfrac12$.
+\end{theorem}
+\begin{proof}
+The trivial character lies in $X(K)$ and contributes $\zeta(s)$, whose only pole is at $s=1$. The other
+factors in Theorem~\ref{ab:thm:factor} are entire. Hence a zero $\rho$ of $\zeta_K$ with $0<\re\rho<1$ is a
+zero of $L(s,\chi)$ for some $\chi\in X(K)$, and $\re\rho=\tfrac12$ by Theorem~\ref{n:thm:main}.
+\end{proof}
+
+The abelian fields include the quadratic fields, the cyclotomic fields and all their subfields. The same
+factorization applies to the twists of $\zeta_K$ by Dirichlet characters composed with the norm.
+
+\begin{proposition}\label{ab:prop:twist}
+Let $K$ be an abelian field and $\psi$ a Dirichlet character modulo $q$. For a nonzero ideal $\mathfrak a$ of
+$\mathcal O_K$ put $\psi_K(\mathfrak a)=\psi(\mathrm N\mathfrak a)$, with $\psi(m)=0$ when $(m,q)>1$, and let
+$L_K(s,\psi_K)=\sum_{\mathfrak a}\psi_K(\mathfrak a)\mathrm N\mathfrak a^{-s}$ for $\re s>1$. Put
+$q'=\mathrm{lcm}(q,f_K)$. For each $\chi\in X(K)$ write $\psi\chi$ for the product of the characters induced by
+$\psi$ and $\chi$ modulo $q'$. Thus $(\psi\chi)(m)=\psi(m)\chi(m)$ for $(m,q')=1$, and is zero otherwise. Then
+\begin{equation}\label{ab:eq:twist}
+ L_K(s,\psi_K)=R(s)\prod_{\chi\in X(K)}L(s,\psi\chi),\qquad
+ R(s)=\prod_{\substack{p\mid f_K\\ p\nmid q}}\ \prod_{\mathfrak p\mid p}\bigl(1-\psi(p)^{f_{\mathfrak p}}p^{-f_{\mathfrak p} s}\bigr)^{-1},
+\end{equation}
+where $f_{\mathfrak p}$ is the residue degree of $\mathfrak p$. The function $R$ is holomorphic and has no
+zeros in $\re s>0$.
+\end{proposition}
+\begin{proof}
+Both sides of \eqref{ab:eq:twist} are absolutely convergent Euler products for $\re s>1$, and we compare
+the factors at each prime $p$. If $p\mid q$, then $\psi(\mathrm N\mathfrak p)=0$ for every $\mathfrak p\mid p$
+and $(\psi\chi)(p)=0$, so both factors are~$1$. If $p\mid f_K$ and $p\nmid q$, then $(\psi\chi)(p)=0$ for every
+$\chi\in X(K)$, and the factor of $L_K(s,\psi_K)$ at $p$ is the factor of $R(s)$ at $p$, because
+$\mathrm N\mathfrak p=p^{f_{\mathfrak p}}$.
+
+Let $p\nmid qf_K$. Then $p$ is unramified in $K$; let $f$ be the order of $\operatorname{Frob}_p$ in
+$\operatorname{Gal}(K/\mathbb Q)$ and $g=n_K/f$. There are $g$ primes $\mathfrak p$ above $p$, each with
+$\mathrm N\mathfrak p=p^{f}$, so the factor of $L_K(s,\psi_K)$ at $p$ is $(1-\psi(p)^{f}p^{-fs})^{-g}$. The map
+$\chi\mapsto\chi(\operatorname{Frob}_p)$ is a homomorphism from the character group of $\operatorname{Gal}(K/\mathbb Q)$
+onto the group $\mu_f$ of $f$-th roots of unity, with kernel of order $g$. With $T=\psi(p)p^{-s}$ we
+therefore get
+\[
+ \prod_{\chi\in X(K)}\bigl(1-\chi(p)T\bigr)=\prod_{\zeta\in\mu_f}(1-\zeta T)^{g}=(1-T^{f})^{g},
+\]
+which is the reciprocal of the factor of $L_K(s,\psi_K)$ at $p$. This proves \eqref{ab:eq:twist} for
+$\re s>1$, and the right side gives the meromorphic continuation of $L_K(s,\psi_K)$. In $R(s)$ each factor
+has the form $(1-\alpha p^{-ks})^{-1}$ with $|\alpha|\le1$ and $k\ge1$; for $\re s>0$ we have
+$|\alpha p^{-ks}|<1$, so the factor is holomorphic and nonzero there.
+\end{proof}
+
+\begin{theorem}[The Riemann hypothesis for norm twists]\label{ab:thm:twistRH}
+Let $K$ be an abelian field and $\psi$ a Dirichlet character. Every zero of $L_K(s,\psi_K)$ with
+$0<\re s<1$ has real part $\tfrac12$. For the character of modulus~$1$, $L_K(s,\psi_K)=\zeta_K(s)$. For the
+principal character modulo $q$, the Euler factors above the primes $p\mid q$ are omitted.
+\end{theorem}
+\begin{proof}
+Let $\rho$ be a zero with $0<\re\rho<1$. By Proposition~\ref{ab:prop:twist}, $R(\rho)\ne0$, and each
+$L(s,\psi\chi)$ is holomorphic at $\rho$, because its only possible pole is at $s=1$. Hence
+$L(\rho,\psi\chi)=0$ for some $\chi\in X(K)$, and $\re\rho=\tfrac12$ by Theorem~\ref{n:thm:main}.
+\end{proof}
+
+\begin{remark}\label{ab:rem:scope}
+Let $\lambda$ be a Hecke character of finite order of an abelian field $K$. Its $L$-function is a product
+of Dirichlet $L$-functions up to finitely many Euler factors exactly when the Galois character attached to
+$\lambda$ by Artin reciprocity is the restriction of a Dirichlet character $\psi$, that is, when
+$\lambda=\psi_K$ on the ideals prime to the conductors. For the forward implication, compare the Euler
+factors of the representation induced from $\lambda$ to $\operatorname{Gal}(\overline{\mathbb Q}/\mathbb Q)$ with
+those of the sum of the Dirichlet characters, in a common finite Galois quotient. At all but finitely many
+primes the factors agree, so the traces agree at the Frobenius elements, which by Chebotarev meet every
+conjugacy class. The two representations are therefore equal, and Frobenius reciprocity makes $\lambda$
+the restriction of one of the Dirichlet characters. Conversely, if $\lambda$ is the restriction of $\psi$,
+its induction is the sum of the characters $\psi\chi$ with $\chi\in X(K)$, as in
+Proposition~\ref{ab:prop:twist}. A character of the ideal class group of an imaginary quadratic field of
+order greater than~$2$ induces an irreducible two-dimensional representation, and its $L$-function is not
+of this kind.
+\end{remark}
+
+\section{Number fields and Artin \texorpdfstring{$L$}{L}-functions}\label{sec:fields}
+
+This section extends the oscillation theorem and the criterion of Section~\ref{sec:criterion} to the
+Dedekind zeta function of an arbitrary number field. It then combines the theorem of Axiom Math on totally
+real fields \cite{Axiom} with Brauer's induction theorem to obtain the Riemann hypothesis in the critical
+strip, up to possible poles on the critical line, for every Artin $L$-function over a totally real field whose
+representation maps all complex conjugations to the same scalar. Finally, Heilbronn's positivity argument extends the
+oscillation theorem and the criterion to all Artin $L$-functions of an arbitrary finite Galois extension.
+
+\subsection{The oscillation theorem for a number field}\label{sec:fields-osc}
+Let $K$ be a number field of degree $n_K$, with Dedekind zeta function $\zeta_K$. For a nonzero ideal
+$\mathfrak a$ of $\mathcal O_K$ put $\Lambda_K(\mathfrak a)=\log\mathrm N\mathfrak p$ if $\mathfrak a$ is a positive
+power of a prime ideal $\mathfrak p$, and $\Lambda_K(\mathfrak a)=0$ otherwise. We use the following standard
+facts \cite[Chapter~VII, \S\S5,~8]{Neukirch}, \cite[Chapter~XVII]{Lang}. The function $\zeta_K$ is meromorphic in
+the plane, with a single simple pole at $s=1$. For $\re s>1$ it is given by its Euler product, so it has no zeros
+there, and $-\zeta_K'(s)/\zeta_K(s)=\sum_{\mathfrak a}\Lambda_K(\mathfrak a)\mathrm N\mathfrak a^{-s}$. It has no
+zeros on the line $\re s=1$. Its zeros with $\re s\le0$ lie at nonpositive integers; the others, the
+\emph{nontrivial zeros}, lie in $0<\re s<1$, and there are infinitely many of them. Define $\gamma_K$, the
+Euler--Kronecker constant of $K$, by
+\[
+ -\frac{\zeta_K'}{\zeta_K}(s)=\frac1{s-1}-\gamma_K+O(|s-1|)\qquad(s\to1),
+\]
+so that $\gamma_{\mathbb Q}=\gE$, and put
+\[
+ E_K(X)=\sum_{\mathrm N\mathfrak a\le X}\Lambda_K(\mathfrak a)\Bigl(\frac X{\mathrm N\mathfrak a}-1\Bigr)-X\log X+(1+\gamma_K)X .
+\]
+Then $E_{\mathbb Q}=E$. We say that \emph{RH holds for $\zeta_K$} if every nontrivial zero of $\zeta_K$ has real
+part $\tfrac12$.
+
+\begin{lemma}\label{fld:lem:mellin}
+There is a constant $C_K$ with $|E_K(X)|\le C_KX^{2}$ for $X\ge1$. For $\re s>2$ put
+$M_K(s)=\int_1^\infty E_K(X)X^{-s-1}\,dX$. Then
+\[
+ s(s-1)M_K(s)=-\frac{\zeta_K'}{\zeta_K}(s)-\frac s{s-1}+(1+\gamma_K)s .
+\]
+Consequently $M_K$ extends meromorphically to the plane. In $\re s>0$ its only singularities are simple poles
+at the nontrivial zeros of $\zeta_K$, and at a zero $\rho$ of multiplicity $m$ the residue is $m/(\rho(1-\rho))$,
+which is positive when $\rho$ is real.
+\end{lemma}
+\begin{proof}
+Group the prime ideal powers $\mathfrak p^{k}$ by the rational prime $p$ below $\mathfrak p$ and by $j$ with
+$\mathrm N\mathfrak p^{k}=p^{j}$. For fixed $p$ and $j$ the sum of $\log\mathrm N\mathfrak p$ over these pairs is at
+most $n_K\log p$, because the residue degrees of the primes above $p$ add up to at most $n_K$. Hence
+$\sum_{\mathrm N\mathfrak a\le X}\Lambda_K(\mathfrak a)\mathrm N\mathfrak a^{-1}\le n_K\sum_{m\le X}\Lambda(m)m^{-1}
+\ll n_K(1+\log X)$, and $|E_K(X)|\ll_K X(1+\log X)\le C_KX^{2}$. The identity for $M_K$ and the statements
+about its singularities follow word for word as in Lemma~\ref{lem:mellin}, with $\zeta_K$, $\Lambda_K$ and
+$\gamma_K$ in place of $\zeta$, $\Lambda$ and $\gE$; the choice of $\gamma_K$ makes $M_K$ regular at $s=1$. A real
+nontrivial zero $\rho$ lies in $(0,1)$, so $m/(\rho(1-\rho))>0$.
+\end{proof}
+
+\begin{theorem}[Excursions for a number field]\label{fld:thm:excursion}
+Let $K$ be a number field, $\tfrac12\le\beta<1$ and $\delta>0$, and suppose that $\zeta_K$ has a zero with real
+part greater than $\beta$. Then there is $T_0$ such that for every $T\ge T_0$ there is $t\in[T,(1+\delta)T]$ with
+$E_K(e^{t})>e^{\beta t}$.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{fld:lem:mellin}, $F=E_K$ satisfies the hypotheses of Lemma~\ref{tw:lem:pole}: the set of poles of
+$M_K$ with real part greater than $\beta$ is nonempty, locally finite and contained in $\re s<1$, and the residue
+is positive at each of its real points. The proof of Theorem~\ref{tw:thm:excursion} then applies verbatim, with
+$E_K$ and $C_K$ in place of $E_{q,d}$ and $C_\lambda$.
+\end{proof}
+
+\begin{corollary}[Criterion for a number field]\label{fld:cor:criterion}
+Let $K$ be a number field and fix $\delta>0$. RH holds for $\zeta_K$ if and only if for every $\theta>\tfrac12$
+there are $C_\theta$ and arbitrarily large $Y$ such that $E_K(X)\le C_\theta X^{\theta}$ for all
+$Y\le X\le Y^{1+\delta}$.
+\end{corollary}
+\begin{proof}
+If the condition holds, Theorem~\ref{fld:thm:excursion} excludes zeros with real part greater than $\tfrac12$
+exactly as in the proof of Corollary~\ref{cor:criterion}. The functional equation of $\zeta_K$ makes the nontrivial
+zeros symmetric under $\rho\mapsto1-\rho$, which excludes zeros with real part less than $\tfrac12$.
+
+Conversely, suppose that RH holds for $\zeta_K$. By the theorem of Lagarias and Odlyzko \cite[Theorem~1.1]{LO},
+applied to the trivial extension of $K$, and partial summation, $\psi(u;K)=\sum_{\mathrm N\mathfrak a\le u}
+\Lambda_K(\mathfrak a)$ satisfies $\psi(u;K)=u+r_K(u)$ with $r_K(u)\ll_K\sqrt u\,\log^{2}(u+2)$. Integration by parts gives
+\[
+ \sum_{\mathrm N\mathfrak a\le X}\Lambda_K(\mathfrak a)\Bigl(\frac X{\mathrm N\mathfrak a}-1\Bigr)
+  =X\int_1^X\frac{\psi(u;K)}{u^{2}}\,du=X\log X+c_KX+O_K\bigl(\sqrt X\log^{2}X\bigr),
+\]
+with $c_K=\int_1^\infty r_K(u)u^{-2}\,du$. Hence $E_K(X)=AX+O_K(\sqrt X\log^{2}X)$ with $A=1+\gamma_K+c_K$. Then
+$M_K(s)-A/(s-1)$ is holomorphic in $\re s>\tfrac12$, and since $M_K$ is regular at $s=1$ by
+Lemma~\ref{fld:lem:mellin}, $A=0$. So $E_K(X)\ll_K\sqrt X\log^{2}X$, and the condition holds.
+\end{proof}
+
+For $K=\mathbb Q$ these are Theorem~\ref{thm:excursion} and Corollary~\ref{cor:criterion}. Real zeros of $\zeta_K$ in
+$(0,1)$, which are not excluded in general, are covered by the sign condition of Lemma~\ref{tw:lem:pole}.
+
+\subsection{The theorem of Axiom Math}\label{sec:fields-axiom}
+A finite-order Hecke character $\xi$ of a totally real field $k$ has \emph{uniform sign} if the corresponding
+character of $\operatorname{Gal}(\bar{\mathbb Q}/k)$, given by class field theory, takes the same value at the complex
+conjugations attached to all real places of $k$. For such $\xi$ we write $\xi_0$ for the primitive character
+inducing $\xi$ and $L_k(s,\xi_0)$ for its Hecke $L$-function.
+
+\begin{theorem}[{Axiom Math; \cite[Theorems~1.1, 1.3 and~1.4]{Axiom}}]\label{fld:thm:axiom}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Let $k$ be a totally real field and $\xi$ a finite-order Hecke character of $k$ of uniform sign. Then
+$L_k(s,\xi_0)$ has no zeros in $\re s>\tfrac12$, and every zero with $0<\re s<1$ has real part $\tfrac12$.
+\item RH holds for $\zeta_K$ for every totally real field and every CM field $K$.
+\end{enumerate}
+\end{theorem}
+
+Axiom Math prove Theorem~\ref{fld:thm:axiom} by the method of \cite{Alpoge,Sernau} carried out over the totally
+real field, assuming three results from the literature: the averaged Colmez formula of Yuan and Zhang \cite{YZ},
+proved independently by Andreatta, Goren, Howard and Madapusi Pera \cite{AGHMP}, the strong Brumer--Stark theorem of
+Dasgupta and Kakde \cite{DK} away from~$2$, and its version at~$2$ due to Dasgupta, Kakde, Silliman and Wang
+\cite{DKSW}, which is a preprint. Their deduction of Theorem~\ref{fld:thm:axiom} from these
+three results is formalized in Lean \cite{Axiom}. We cite the theorem in
+that form. Every result below that uses Theorem~\ref{fld:thm:axiom} rests on the same three results.
+
+\subsection{Artin \texorpdfstring{$L$}{L}-functions}\label{sec:fields-artin}
+Let $k_0$ be a totally real field, possibly $\mathbb Q$, and let $\rho$ be an Artin representation of
+$\operatorname{Gal}(\bar{\mathbb Q}/k_0)$, with Artin $L$-function $L(s,\rho)$ \cite[Chapter~VII, \S10]{Neukirch}.
+We use three standard facts. Artin $L$-functions are additive in $\rho$ and invariant under induction. For a
+one-dimensional character $\psi$ of $\operatorname{Gal}(\bar{\mathbb Q}/k)$, $L(s,\psi)=L_k(s,\xi_0)$, where $\xi$ is
+the Hecke character attached to $\psi$ by class field theory \cite[Chapter~VII, \S10]{Neukirch}. And by Brauer's
+induction theorem the character of $\rho$ is an integral linear combination of characters induced from
+one-dimensional characters of subgroups \cite[Chapter~10]{Serre}, so that $L(s,\rho)$ is a quotient of products of
+Hecke $L$-functions.
+
+We say that $\rho$ has \emph{scalar parity} if there is $\epsilon\in\{\pm1\}$ such that
+$\rho(c)=\epsilon\cdot\mathrm{id}$ for the complex conjugation $c$ attached to every real place of $k_0$ and every
+embedding. Every representation of $\operatorname{Gal}(L/k_0)$ with $L$ totally real has this property, with
+$\epsilon=1$. If $L$ is a CM field, complex conjugation is a central element of $\operatorname{Gal}(L/k_0)$, the same for
+every embedding, so every irreducible representation of $\operatorname{Gal}(L/k_0)$ has scalar parity by Schur's lemma.
+So does every even two-dimensional representation of $\operatorname{Gal}(\bar{\mathbb Q}/\mathbb Q)$: $\rho(c)$ has
+order dividing~$2$ and determinant~$1$, so it is $\pm\mathrm{id}$. Tensor products of representations of scalar parity,
+and their twists by characters of uniform sign, have scalar parity.
+
+\begin{lemma}\label{fld:lem:parity}
+Let $\rho$ have scalar parity, let $L$ be the fixed field of its kernel, and let $G=\operatorname{Gal}(L/k_0)$. Then
+the complex conjugations of $L$ over $k_0$ all equal one central element $c\in G$ with $c^{2}=1$. Let
+$H\le G$ and let $\psi$ be a one-dimensional character of $H$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $c\in H$, the fixed field $k=L^{H}$ is totally real, and the Hecke character of $k$ attached to $\psi$ has
+uniform sign.
+\item If $c\notin H$, then $H'=H\times\langle c\rangle$ is a subgroup of $G$, and
+$\operatorname{Ind}_H^G\psi=\operatorname{Ind}_{H'}^G\psi_+\oplus\operatorname{Ind}_{H'}^G\psi_-$, where $\psi_\pm$ are the
+characters of $H'$ that extend $\psi$ and take the value $\pm1$ at $c$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The representation $\rho$ is faithful on $G$, and it maps every complex conjugation to the central element
+$\epsilon\cdot\mathrm{id}$; so all complex conjugations equal $c=\rho^{-1}(\epsilon\cdot\mathrm{id})$, which is central
+with $c^{2}=1$. (a) Since every complex conjugation is $c$, the field $L^{\langle c\rangle}$ is totally real, and so is
+its subfield $k$. For a real place $w$ of $k$, the complex conjugation in $\operatorname{Gal}(L/k)$ attached to $w$ is
+again $c$, so the sign of the Hecke character at $w$ is $\psi(c)$, the same for every $w$. (b) As $c$ is central of
+order~$2$ and $c\notin H$, $H\langle c\rangle$ is the direct product $H'$. Induction in stages gives
+$\operatorname{Ind}_H^G\psi=\operatorname{Ind}_{H'}^G\operatorname{Ind}_H^{H'}\psi$, and
+$\operatorname{Ind}_H^{H'}\psi=\psi_+\oplus\psi_-$.
+\end{proof}
+
+\begin{theorem}\label{fld:thm:artin}
+Let $k_0$ be totally real and let $\rho$ be an Artin representation of $\operatorname{Gal}(\bar{\mathbb Q}/k_0)$ of
+scalar parity. Then $L(s,\rho)$ has no zeros and no poles in $\re s>\tfrac12$ other than at $s=1$, and all its zeros
+and poles with $0<\re s<1$ lie on the line $\re s=\tfrac12$.
+\end{theorem}
+\begin{proof}
+By Brauer's theorem and Lemma~\ref{fld:lem:parity}(b), the character of $\rho$ is an integral combination of
+characters $\operatorname{Ind}_{H_i}^G\psi_i$ with $c\in H_i$ and $\psi_i$ one-dimensional. Hence
+$L(s,\rho)=\prod_iL_{k_i}(s,\xi_{i,0})^{n_i}$ with $n_i\in\mathbb Z$, where each $k_i$ is totally real and each $\xi_i$
+has uniform sign, by Lemma~\ref{fld:lem:parity}(a). By Theorem~\ref{fld:thm:axiom}(a), each factor has no zeros in
+$\re s>\tfrac12$ and all its zeros with $0<\re s<1$ on $\re s=\tfrac12$; it is holomorphic except for a simple pole
+at $s=1$ when $\xi_{i,0}$ is trivial. The product therefore has the stated properties.
+\end{proof}
+
+\begin{corollary}[The generalized Riemann hypothesis for monomial representations]\label{fld:cor:monomial}
+Let $k_0$ and $\rho$ be as in Theorem~\ref{fld:thm:artin}, and suppose that $\rho$ is a sum of representations
+induced from one-dimensional characters. This holds for every $\rho$ whose image is an M-group, for instance a
+nilpotent or supersolvable group, or $S_4$. Then $L(s,\rho)$ is holomorphic except possibly for a pole at
+$s=1$, it has no zeros in $\re s>\tfrac12$, and all its zeros with $0<\re s<1$ have real part $\tfrac12$.
+\end{corollary}
+\begin{proof}
+By Lemma~\ref{fld:lem:parity}(b) each summand is a sum of characters induced from subgroups containing $c$, so
+$L(s,\rho)$ is a product, with nonnegative exponents, of the Hecke $L$-functions in the proof of
+Theorem~\ref{fld:thm:artin}.
+\end{proof}
+
+\begin{corollary}\label{fld:cor:examples}
+The conclusion of Theorem~\ref{fld:thm:artin} holds for every Artin representation of the Galois group of a totally
+real or CM Galois extension of $\mathbb Q$, whatever its Galois group, and for every even two-dimensional Artin
+representation of $\operatorname{Gal}(\bar{\mathbb Q}/\mathbb Q)$, whether dihedral, tetrahedral, octahedral or
+icosahedral. The conclusion of Corollary~\ref{fld:cor:monomial} holds for every even two-dimensional dihedral
+representation, and for every representation of the Galois group of a totally real or CM Galois extension whose
+Galois group is an M-group. Both conclusions persist under tensor products and under twists by Dirichlet characters.
+\end{corollary}
+\begin{proof}
+The conclusions of Theorem~\ref{fld:thm:artin} and Corollary~\ref{fld:cor:monomial} are preserved under direct
+sums, since they are preserved under products of $L$-functions. Each representation listed is a direct sum of
+irreducible ones of scalar parity: over $\mathbb Q$ every one-dimensional representation has scalar parity, and the
+irreducible representations of the Galois group of a totally real or CM Galois extension, and the irreducible even
+two-dimensional ones, have scalar parity, as noted before Lemma~\ref{fld:lem:parity}. An irreducible representation of
+an M-group is monomial, and an irreducible two-dimensional dihedral representation is induced from a character of a
+quadratic field. A tensor product of two direct sums of such representations is the direct sum of the tensor products
+of their summands, each of which has scalar parity; a twist by a Dirichlet character $\lambda$ multiplies $\rho(c)$ by
+$\lambda(-1)$, and so preserves scalar parity. Tensor products and twists of monomial representations are sums of
+monomial representations by Mackey's formula \cite[Chapter~7]{Serre}.
+\end{proof}
+
+Theorem~\ref{fld:thm:artin} and Corollary~\ref{fld:cor:examples} are contained in a theorem of Liu
+\cite[Theorem~1.2(a)]{LiuTRCM}, which was proved earlier: if $L/F$ is a finite Galois extension of number fields and
+$L$ is totally real or CM, then no Artin $L$-function of $\operatorname{Gal}(L/F)$ has a zero or a pole off the critical
+line in the critical strip. By Lemma~\ref{fld:lem:parity}, the field cut out by a representation of scalar parity is
+totally real or CM; conversely, by \cite[Lemma~26.1]{LiuTRCM}, a Galois extension of a totally real field is totally
+real or CM exactly when its complex conjugations coincide. Liu's theorem rests on his own proof of RH for $\zeta_L$
+\cite[Theorem~1.1]{LiuTRCM}, which does not use the averaged Colmez formula.
+
+Representations without scalar parity, among them the odd two-dimensional representations attached to modular
+forms of weight one, lead to Hecke characters of mixed sign or to fields that are neither totally real nor CM. These
+are outside the reach of Theorem~\ref{fld:thm:axiom}, as \cite[Section~6.4]{Axiom} explains. For them,
+Section~\ref{sec:fields-heilbronn} gives a criterion.
+
+\subsection{Oscillation for totally real and CM fields}\label{sec:fields-windows}
+
+\begin{theorem}\label{fld:thm:windows}
+Let $K$ be a totally real or CM field, and let $\delta>0$ and $\varepsilon\in(0,\tfrac12)$. For all large $Y$, the
+interval $[Y,Y^{1+\delta}]$ contains a point $X$ with $E_K(X)>X^{1/2-\varepsilon}$. If $\zeta_K(\tfrac12)\ne0$, it also
+contains a point $X'$ with $E_K(X')<-X'^{1/2-\varepsilon}$.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{fld:thm:axiom}(b), every nontrivial zero of $\zeta_K$ has real part $\tfrac12$. Take
+$\beta=\tfrac12-\varepsilon$. As in the proof of Theorem~\ref{tw:thm:windows}, Lemmas~\ref{lem:local} and~\ref{tw:lem:pole}
+and the proof of Theorem~\ref{tw:thm:excursion} hold for this $\beta$. By Lemma~\ref{fld:lem:mellin}, the poles of
+$M_K$ with real part greater than $\beta$ are the nontrivial zeros, infinitely many and all on $\re s=\tfrac12$; the
+only possible real one is $\tfrac12$, with positive residue. This gives $X$. The function $-E_K$ has the same poles
+with opposite residues. If $\zeta_K(\tfrac12)\ne0$, none of them is real, and the same argument gives $X'$.
+\end{proof}
+
+\subsection{Artin \texorpdfstring{$L$}{L}-functions of an arbitrary Galois extension}\label{sec:fields-heilbronn}
+Let $L/F$ be a finite Galois extension of number fields with group $G$. For an Artin representation $\rho$ of $G$ we
+write $L(s,\rho)$ for its Artin $L$-function over $F$. Besides the facts recalled in Section~\ref{sec:fields-artin},
+we use that $L(s,\rho)$ is meromorphic in the plane, by Brauer's theorem; that
+$\zeta_L(s)=\prod_{\chi}L(s,\chi)^{\chi(1)}$, the product over the irreducible characters $\chi$ of $G$; and the
+functional equation $\Lambda(s,\rho)=W(\rho)\Lambda(1-s,\bar\rho)$, in which $\Lambda(s,\rho)$ is $L(s,\rho)$ times a
+product of Gamma factors and an exponential, which have neither zeros nor poles in $\re s>0$
+\cite[Chapter~VII, \S\S10--12]{Neukirch}. For $s_0\in\mathbb C$ and a meromorphic function $f$ we write
+$\operatorname{ord}_{s_0}f$ for the order of $f$ at $s_0$, negative at a pole.
+
+\begin{lemma}[{Heilbronn \cite{Heilbronn73}}]\label{fld:lem:heilbronn}
+Let $L/F$ be a finite Galois extension of number fields with group $G$, and let $s_0\ne1$ be a point with
+$\zeta_L(s_0)\ne0$. Then every Artin $L$-function of $G$ is holomorphic and nonzero at $s_0$.
+\end{lemma}
+\begin{proof}
+For each irreducible character $\chi$ of $G$ put $n_\chi=\operatorname{ord}_{s_0}L(s,\chi)$, and let
+$\theta=\sum_\chi n_\chi\chi$, a virtual character of $G$. Let $g\in G$, let $H=\langle g\rangle$ be the cyclic subgroup it
+generates, and let $k=L^{H}$. For a character $\psi$ of $H$, Frobenius reciprocity gives
+$\operatorname{Ind}_H^G\psi=\sum_\chi\langle\psi,\chi|_H\rangle_H\,\chi$, so by additivity and invariance under induction
+\[
+ m_\psi:=\operatorname{ord}_{s_0}L(s,\psi)=\sum_\chi\langle\psi,\chi|_H\rangle_H\,n_\chi=\langle\psi,\theta|_H\rangle_H ,
+\]
+where $L(s,\psi)$ is the Artin $L$-function of $\psi$ over $k$. By class field theory $L(s,\psi)$ is a Hecke
+$L$-function of $k$, which is entire if $\psi\ne1$ and has its only pole at $s=1$ if $\psi=1$; since $s_0\ne1$, every
+$m_\psi\ge0$. The extension $L/k$ is abelian with group $H$, so $\zeta_L(s)=\prod_{\psi}L(s,\psi)$, the product over the
+characters $\psi$ of $H$, and $\sum_\psi m_\psi=\operatorname{ord}_{s_0}\zeta_L=0$. Hence every $m_\psi$ is $0$, so
+$\theta|_H=\sum_\psi m_\psi\psi=0$, and in particular $\theta(g)=0$. As $g$ was arbitrary, $\theta=0$, and by the linear
+independence of the irreducible characters every $n_\chi$ is $0$. Every Artin representation of $G$ is a sum of
+irreducible ones, which proves the lemma.
+\end{proof}
+
+The argument is Heilbronn's, and it is the positivity step in Liu's proof of \cite[Theorem~1.2(a)]{LiuTRCM}.
+
+\begin{theorem}[Excursions for Artin $L$-functions]\label{fld:thm:artinexcursion}
+Let $L/F$ be a finite Galois extension of number fields, let $\tfrac12\le\beta<1$ and $\delta>0$, and suppose that
+some Artin $L$-function of $\operatorname{Gal}(L/F)$ has a zero or a pole $s_0\ne1$ with $\re s_0>\beta$. Then there is
+$T_0$ such that for every $T\ge T_0$ there is $t\in[T,(1+\delta)T]$ with $E_L(e^{t})>e^{\beta t}$.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{fld:lem:heilbronn}, $\zeta_L(s_0)=0$. Since $\zeta_L$ has no zeros in $\re s\ge1$ and $\re s_0>\beta\ge\tfrac12$,
+$s_0$ is a nontrivial zero of $\zeta_L$ with real part greater than $\beta$, and Theorem~\ref{fld:thm:excursion} for
+$K=L$ gives the conclusion.
+\end{proof}
+
+\begin{corollary}[Criterion for the Artin $L$-functions of a Galois extension]\label{fld:cor:artincriterion}
+Let $L/F$ be a finite Galois extension of number fields and fix $\delta>0$. The following are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Every Artin $L$-function of $\operatorname{Gal}(L/F)$ is holomorphic and nonzero in $\re s>\tfrac12$ except
+possibly at $s=1$, and all its zeros and poles with $0<\re s<1$ lie on the line $\re s=\tfrac12$.
+\item RH holds for $\zeta_L$.
+\item For every $\theta>\tfrac12$ there are $C_\theta$ and arbitrarily large $Y$ such that $E_L(X)\le C_\theta X^{\theta}$
+for all $Y\le X\le Y^{1+\delta}$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(ii) and (iii) are equivalent by Corollary~\ref{fld:cor:criterion}. Assume (ii), and let $\re s_0>\tfrac12$, $s_0\ne1$.
+Then $\zeta_L(s_0)\ne0$, by RH in the strip and because $\zeta_L$ has no zeros in $\re s\ge1$, so every Artin
+$L$-function of $\operatorname{Gal}(L/F)$ is holomorphic and nonzero at $s_0$ by Lemma~\ref{fld:lem:heilbronn}. If
+$L(s,\rho)$ has a zero or a pole $s_0$ with $0<\re s_0<\tfrac12$, the functional equation, whose Gamma factors have
+neither zeros nor poles in $\re s>0$, makes $1-s_0$ a zero or a pole of $L(s,\bar\rho)$, where $\bar\rho$ is again an
+Artin representation of $\operatorname{Gal}(L/F)$ and $\re(1-s_0)>\tfrac12$; this was just excluded. So (i) holds.
+Conversely, assume (i). Since $\zeta_L$ is the product of $L(s,\chi)^{\chi(1)}$ over the irreducible characters $\chi$
+of $\operatorname{Gal}(L/F)$, and by (i) each factor is holomorphic and nonzero at every point of $0<\re s<1$ off the
+line $\re s=\tfrac12$, so is $\zeta_L$, which is (ii).
+\end{proof}
+
+\begin{corollary}[Criterion for all Artin $L$-functions]\label{fld:cor:allartin}
+Fix $\delta>0$. The following are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For every number field $F$, every Artin $L$-function over $F$ is holomorphic and nonzero in $\re s>\tfrac12$
+except possibly at $s=1$, and all its zeros and poles with $0<\re s<1$ lie on the line $\re s=\tfrac12$.
+\item RH holds for $\zeta_L$ for every finite Galois extension $L$ of $\mathbb Q$.
+\item For every finite Galois extension $L$ of $\mathbb Q$ and every $\theta>\tfrac12$ there are $C_\theta$ and
+arbitrarily large $Y$ such that $E_L(X)\le C_\theta X^{\theta}$ for all $Y\le X\le Y^{1+\delta}$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(ii) and (iii) are equivalent by Corollary~\ref{fld:cor:criterion}, and (i) implies (ii) because $\zeta_L$ is the Artin
+$L$-function of the trivial representation over $L$. Assume (ii), and let $\rho$ be an Artin representation of
+$\operatorname{Gal}(\bar{\mathbb Q}/F)$. It factors through $\operatorname{Gal}(L'/F)$ for a finite Galois extension $L'$ of
+$F$. Let $L$ be the Galois closure of $L'$ over $\mathbb Q$. Then $L/F$ is Galois, $\rho$ is an Artin representation of
+$\operatorname{Gal}(L/F)$, and RH holds for $\zeta_L$; Corollary~\ref{fld:cor:artincriterion} gives (i) for $\rho$.
+\end{proof}
+
+\begin{remark}\label{fld:rem:artinscope}
+Condition (i) of Corollary~\ref{fld:cor:allartin} is the generalized Riemann hypothesis for all Artin $L$-functions,
+together with the part of Artin's holomorphy conjecture that concerns poles off the critical line. When $L$ is totally
+real or CM, condition (ii) of Corollary~\ref{fld:cor:artincriterion} is Theorem~\ref{fld:thm:axiom}(b), and the corollary
+gives Liu's theorem \cite[Theorem~1.2(a)]{LiuTRCM} again, on the inputs of Theorem~\ref{fld:thm:axiom}. In general the
+corollaries reduce the off-line zeros and poles of every Artin $L$-function, including those of representations without
+scalar parity, to upper bounds for one explicit sum over the prime ideals of one field. For the odd two-dimensional
+representation of $S_3$ attached to the cubic field of discriminant $-23$, for instance, $L$ is the Hilbert class field
+of $\mathbb Q(\sqrt{-23})$, which is neither totally real nor CM, and (iii) of Corollary~\ref{fld:cor:artincriterion}
+for this $L$ is equivalent to the conclusion of~(i).
+\end{remark}
+
+\appendix
+\section{Lean verification}\label{app:lean}
+The results of Sections~\ref{sec:intro}--\ref{sec:consequences} are those of Part~I of \cite{GRHvthreeb}, with the same numbering, and
+are formalized in the Lean~4 package accompanying that paper (Lean version 4.35, with Mathlib). The package builds
+on the shortened release \cite{Sernau}, which it takes unmodified at commit \texttt{72fead1}. It names every
+numbered result that has a Lean statement as in the paper: Theorem~\ref{n:thm:onesided} is
+\path{GRHv3.Sec6.theorem_6_1} and Theorem~\ref{n:thm:main} is \path{GRHv3.Sec6.theorem_6_2}. The build completes
+with no errors, and every declaration of the package depends only on the axioms \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}. Ingham's density theorem enters only Theorem~\ref{thm:fixed-ratio},
+Corollary~\ref{cor:fixed-ratio} and Theorem~\ref{thm:signed-k}, as an explicit hypothesis stating
+\cite[Thm.~9.19(B)]{T} exactly as used, never as an axiom; Theorem~\ref{thm:intro-excursion},
+Corollary~\ref{cor:limit} and Corollary~\ref{cor:large-primes} are proved without it.
+Theorem~\ref{ab:thm:factor} is cited from \cite[Theorems~3.11 and~4.3]{Washington}, and Remark~\ref{tw:rem:kp}
+makes no formal claim. For every abelian number field $K$, Theorems~\ref{ab:thm:RH} and~\ref{ab:thm:twistRH} are
+proved in Lean without hypotheses: the Dedekind zeta function of $K$ and its twists continue holomorphically to
+$\re s>0$ with $s\ne1$, and every zero of such a continuation with $0<\re s<1$ has real part $\tfrac12$.
+The results of Section~\ref{sec:fields} are proved in
+prose. Theorem~\ref{fld:thm:axiom} is cited from the Lean development of \cite{Axiom} at commit \texttt{c578e9b},
+whose declarations \path{LiteratureERH.totallyReal_uniformSign}, \path{LiteratureERH.totallyReal_poleRemovedZeta} and
+\path{LiteratureERH.cm_poleRemovedZeta} give the nonvanishing in $\re s>\tfrac12$; the statements on the critical
+strip follow by the functional equation. That development assumes the three results named after
+Theorem~\ref{fld:thm:axiom} as axioms.
+The table gives, for each result, its source and the names of its Lean statements in the package of
+\cite{GRHvthreeb}.
+\begingroup\small
+\def\UrlBreaks{\do\.\do\_}
+\begin{longtable}{@{}lll>{\raggedright\arraybackslash}p{0.64\textwidth}@{}}
+\toprule
+Result & Kind & Source & Lean statement\\
+\midrule
+\endhead
+1.1 & Theorem & ours & \path{GRHv3.Sec1.theorem_1_1_1} \\*
+ &  &  & \path{GRHv3.Sec1.theorem_1_1_2} \\
+1.2 & Theorem & ours & \path{GRHv3.Sec1.theorem_1_2} \\
+1.3 & Theorem & ours & \path{GRHv3.Sec1.theorem_1_3} \\
+2.1 & Lemma & ours & \path{GRHv3.Sec2.lemma_2_1_1} \\*
+ &  &  & \path{GRHv3.Sec2.lemma_2_1_2} \\
+2.2 & Lemma & Mathlib & \path{GRHv3.Sec2.lemma_2_2_1} \\*
+ &  &  & \path{GRHv3.Sec2.lemma_2_2_2} \\*
+ &  &  & \path{GRHv3.Sec2.lemma_2_2_3} \\
+2.3 & Lemma & ours & \path{GRHv3.Sec2.lemma_2_3_1} \\*
+ &  &  & \path{GRHv3.Sec2.lemma_2_3_2} \\*
+ &  &  & \path{GRHv3.Sec2.lemma_2_3_3} \\
+2.4 & Lemma & ours & \path{GRHv3.Sec2.lemma_2_4} \\
+2.5 & Corollary & ours & \path{GRHv3.Sec2.corollary_2_5} \\
+3.1 & Lemma & ours & \path{GRHv3.Sec3.lemma_3_1_1} \\*
+ &  &  & \path{GRHv3.Sec3.lemma_3_1_2} \\
+3.2 & Lemma & ours & \path{GRHv3.Sec3.lemma_3_2_1} \\*
+ &  &  & \path{GRHv3.Sec3.lemma_3_2_2} \\
+3.3 & Theorem & ours & \path{GRHv3.Sec3.theorem_3_3_1} \\*
+ &  &  & \path{GRHv3.Sec3.theorem_3_3_2} \\
+3.4 & Corollary & ours & \path{GRHv3.Sec3.corollary_3_4} \\
+3.5 & Corollary & ours & \path{GRHv3.Sec3.corollary_3_5} \\
+3.6 & Remark & ours & \path{GRHv3.Sec3.remark_3_6_1} to \path{GRHv3.Sec3.remark_3_6_13} \\
+3.7 & Theorem & ours & \path{GRHv3.Sec3.theorem_3_7} \\
+3.8 & Corollary & ours & \path{GRHv3.Sec3.corollary_3_8} \\
+4.1 & Lemma & ours & \path{GRHv3.Sec4.lemma_4_1} \\
+4.2 & Lemma & ours & \path{GRHv3.Sec4.lemma_4_2} \\
+4.3 & Theorem & ours & \path{GRHv3.Sec4.theorem_4_3} \\
+4.4 & Proposition & ours & \path{GRHv3.Sec4.proposition_4_4} \\
+4.5 & Theorem & ours & \path{GRHv3.Sec4.theorem_4_5} \\
+4.6 & Corollary & ours & \path{GRHv3.Sec4.corollary_4_6} \\
+4.7 & Lemma & ours & \path{GRHv3.Sec4.lemma_4_7} \\
+4.8 & Corollary & ours & \path{GRHv3.Sec4.corollary_4_8} \\
+4.9 & Corollary & ours & \path{GRHv3.Sec4.corollary_4_9_1} \\*
+ &  &  & \path{GRHv3.Sec4.corollary_4_9_2} \\
+4.10 & Theorem & ours & \path{GRHv3.Sec4.theorem_4_10_1} \\*
+ &  &  & \path{GRHv3.Sec4.theorem_4_10_2} \\
+5.1 & Lemma & ours & \path{GRHv3.Sec5.lemma_5_1} \\
+5.2 & Lemma & ours & \path{GRHv3.Sec5.lemma_5_2} \\
+5.3 & Lemma & ours & \path{GRHv3.Sec5.lemma_5_3} \\
+5.4 & Theorem & ours & \path{GRHv3.Sec5.theorem_5_4} \\
+5.5 & Lemma & ours & \path{GRHv3.Sec5.lemma_5_5} \\
+5.6 & Lemma & ours & \path{GRHv3.Sec5.lemma_5_6} \\
+5.7 & Lemma & ours & \path{GRHv3.Sec5.lemma_5_7} \\
+5.8 & Proposition & ours & \path{GRHv3.Sec5.proposition_5_8} \\
+5.9 & Theorem & ours & \path{GRHv3.Sec5.theorem_5_9_1} \\*
+ &  &  & \path{GRHv3.Sec5.theorem_5_9_2} \\
+5.10 & Corollary & ours & \path{GRHv3.Sec5.corollary_5_10} \\
+6.1 & Theorem & \cite{GRHvthreeb} & \path{GRHv3.Sec6.theorem_6_1} \\
+6.2 & Theorem & ours & \path{GRHv3.Sec6.theorem_6_2} \\
+7.1 & Proposition & ours & \path{GRHv3.Sec7.proposition_7_1} \\
+7.2 & Proposition & ours & \path{GRHv3.Sec7.proposition_7_2} \\
+7.3 & Lemma & ours & \path{GRHv3.Sec7.lemma_7_3} \\
+7.4 & Proposition & ours & \path{GRHv3.Sec7.proposition_7_4_1} \\*
+ &  &  & \path{GRHv3.Sec7.proposition_7_4_2} \\
+7.5 & Corollary & ours & \path{GRHv3.Sec7.corollary_7_5} \\
+7.6 & Theorem & ours & \path{GRHv3.Sec7.theorem_7_6} \\
+7.7 & Remark &  & \textemdash \\
+7.8 & Theorem & \cite{Washington} & \textemdash \\
+7.9 & Theorem & ours & \path{GRHv3.Sec7.theorem_7_9} \\
+7.10 & Proposition & ours & \path{GRHv3.Sec7.proposition_7_10_1} to \path{GRHv3.Sec7.proposition_7_10_20} \\
+7.11 & Theorem & ours & \path{GRHv3.Sec7.theorem_7_11_1} \\*
+ &  &  & \path{GRHv3.Sec7.theorem_7_11_2} \\*
+ &  &  & \path{GRHv3.Sec7.theorem_7_11_3} \\
+7.12 & Remark & ours & \path{GRHv3.Sec7.remark_7_12_1} \\*
+ &  &  & \path{GRHv3.Sec7.remark_7_12_2} \\*
+ &  &  & \path{GRHv3.Sec7.remark_7_12_3} \\
+8.1 & Lemma & ours & \textemdash \\
+8.2 & Theorem & ours & \textemdash \\
+8.3 & Corollary & ours & \textemdash \\
+8.4 & Theorem & \cite{Axiom} & \path{LiteratureERH.totallyReal_uniformSign} \\*
+ &  & \cite{Axiom} & \path{LiteratureERH.totallyReal_poleRemovedZeta} \\*
+ &  & \cite{Axiom} & \path{LiteratureERH.cm_poleRemovedZeta} \\
+8.5 & Lemma & ours & \textemdash \\
+8.6 & Theorem & ours; \cite{LiuTRCM} & \textemdash \\
+8.7 & Corollary & ours & \textemdash \\
+8.8 & Corollary & ours; \cite{LiuTRCM} & \textemdash \\
+8.9 & Theorem & ours & \textemdash \\
+8.10 & Lemma & \cite{Heilbronn73} & \textemdash \\
+8.11 & Theorem & ours & \textemdash \\
+8.12 & Corollary & ours & \textemdash \\
+8.13 & Corollary & ours & \textemdash \\
+8.14 & Remark & & \textemdash \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\section*{Acknowledgements}
+The author, Robert Martinez (REM2), wishes to acknowledge OpenAI, Anthropic, and Google ($\epsilon > 0$) for extensive use of their commercial tools to complete this work. Some of the results herein were conceived by the author at Harvard University beginning in or around 2008.
+
+\begin{thebibliography}{100}
+\bibitem{Alpoge}
+L. Alp\"oge, announcement of a proof of the Riemann hypothesis, November 20, 2026,
+\href{https://alpo.ge/remark.pdf}{announcement}.
+\bibitem{Lean}
+L. Alp\"oge (Anthropic), with an internal, unreleased model of Claude, formal proof in Lean of the Riemann hypothesis and of the
+generalized Riemann hypothesis for Dirichlet $L$-functions,
+November 20, 2026, Lean source on GitHub:
+\href{https://github.com/leanprover-community/riemann-hypothesis/tree/original}{leanprover-community/riemann-hypothesis, original version}.
+\bibitem{Sernau}
+L. Sernau et al.\ (Anthropic), with an internal, unreleased model of Claude, \emph{GRH for Dirichlet \(L\)-functions, in Lean 4}, shortened formalization, November 25, 2026, Lean source on GitHub:
+\href{https://github.com/lsernau/grh-lean/commit/72fead102f663d5c7a407964a13dc0cf9d977207}{lsernau/grh-lean, pinned revision}.
+\bibitem{GRHvthreeb} R.~Martinez, \emph{On the Generalized Riemann Hypothesis for Dirichlet $L$-Functions and Abelian Number Fields}, preprint, version~3b, December 6, 2026, with its Lean package, \href{https://github.com/rmrhproof-sudo/grhdlf}{github.com/rmrhproof-sudo/grhdlf}.
+\bibitem{Conrey} J. B. Conrey, \emph{More than two fifths of the zeros
+of the Riemann zeta function are on the critical line}, J. reine
+angew. Math. \textbf{399} (1989), 1--26.
+\bibitem{Hadamard} J. Hadamard, \emph{Sur la distribution des z\'eros de
+la fonction $\zeta(s)$ et ses cons\'equences arithm\'etiques}, Bull.
+Soc. Math. France \textbf{24} (1896), 199--220.
+\bibitem{Hardy} G. H. Hardy, \emph{Sur les z\'eros de la fonction
+$\zeta(s)$ de Riemann}, C. R. Acad. Sci. Paris \textbf{158} (1914),
+1012--1014.
+\bibitem{Ingham} A. E. Ingham, \emph{The Distribution of Prime
+Numbers}, Cambridge Tracts in Mathematics and Mathematical Physics
+\textbf{30}, Cambridge University Press, 1932.
+\bibitem{IR} K. Ireland and M. Rosen, \emph{A Classical Introduction to
+Modern Number Theory}, 2nd ed., Graduate Texts in Mathematics \textbf{84},
+Springer, 1990.
+
+
+
+\bibitem{KP} J. Kaczorowski and J. Pintz, \emph{Oscillatory properties
+of arithmetical functions. II}, Acta Math. Hungar. \textbf{49} (1987),
+441--453.
+\bibitem{vonKoch} H. von Koch, \emph{Sur la distribution des nombres
+premiers}, Acta Math. \textbf{24} (1901), 159--182.
+\bibitem{Landau} E. Landau, \emph{\"Uber einen Satz von Tschebyschef},
+Math. Ann. \textbf{61} (1905), 527--550.
+\bibitem{Levinson} N. Levinson, \emph{More than one third of zeros of
+Riemann's zeta-function are on $\sigma=1/2$}, Adv. Math. \textbf{13}
+(1974), 383--436.
+
+\bibitem{Littlewood} J. E. Littlewood, \emph{Sur la distribution des
+nombres premiers}, C. R. Acad. Sci. Paris \textbf{158} (1914),
+1869--1872.
+\bibitem{PT} D. Platt and T. Trudgian, \emph{The Riemann hypothesis is
+true up to $3\cdot10^{12}$}, Bull. London Math. Soc. \textbf{53}
+(2021), 792--797.
+\bibitem{Riemann} B. Riemann, \emph{Ueber die Anzahl der Primzahlen
+unter einer gegebenen Gr\"osse}, Monatsberichte der Berliner Akademie,
+November 1859, 671--680.
+\bibitem{Schmidt} E. Schmidt, \emph{\"Uber die Anzahl der Primzahlen
+unter gegebener Grenze}, Math. Ann. \textbf{57} (1903), 195--204.
+\bibitem{Selberg} A. Selberg, \emph{On the zeros of Riemann's
+zeta-function}, Skr. Norske Vid. Akad. Oslo I (1942), no.~10.
+\bibitem{T} E. C. Titchmarsh, \emph{The Theory of the Riemann
+Zeta-Function}, 2nd ed., revised by D. R. Heath-Brown, Oxford
+University Press, 1986.
+\bibitem{VP} C.-J. de la Vall\'ee Poussin, \emph{Recherches analytiques
+sur la th\'eorie des nombres premiers}, Ann. Soc. Sci. Bruxelles
+\textbf{20} (1896), 183--256.
+\bibitem{WW} E. T. Whittaker and G. N. Watson, \emph{A Course of Modern
+Analysis}, 4th ed., Cambridge University Press, 1927.
+\bibitem{Dav} H. Davenport, \emph{Multiplicative Number Theory}, 3rd ed., revised by H. L. Montgomery, Graduate Texts in Mathematics 74, Springer, New York, 2000.
+\bibitem{Washington} L. C. Washington, \emph{Introduction to Cyclotomic Fields},
+2nd ed., Graduate Texts in Mathematics \textbf{83}, Springer, 1997.
+
+\bibitem{Axiom} Axiom Math, \emph{The extended Riemann hypothesis for Dedekind zeta functions of totally real
+fields}, preprint hexagon:2611.01389v1, 2026; Lean development \texttt{AxiomMath/erh-totally-real}, commit
+\texttt{c578e9b}.
+
+\bibitem{YZ} X. Yuan and S.-W. Zhang, \emph{On the averaged Colmez conjecture}, Ann. of Math. (2) \textbf{187} (2018),
+533--638.
+
+\bibitem{AGHMP} F. Andreatta, E. Z. Goren, B. Howard and K. Madapusi Pera, \emph{Faltings heights of abelian varieties
+with complex multiplication}, Ann. of Math. (2) \textbf{187} (2018), 391--531.
+
+\bibitem{DK} S. Dasgupta and M. Kakde, \emph{On the Brumer--Stark conjecture}, Ann. of Math. (2) \textbf{197} (2023),
+289--388.
+
+\bibitem{DKSW} S. Dasgupta, M. Kakde, J. Silliman and J. Wang, \emph{The Brumer--Stark conjecture over $\mathbb Z$},
+preprint, arXiv:2310.16399, 2023.
+
+\bibitem{Heilbronn73} H. Heilbronn, \emph{On real zeros of Dedekind $\zeta$-functions}, Canad. J. Math. \textbf{25}
+(1973), 870--873.
+
+\bibitem{LiuTRCM} B. Liu, \emph{On the Generalized Riemann Hypothesis for Totally Real and CM Fields}, preprint,
+arXiv:2612.00545, 2026.
+
+\bibitem{Lang} S. Lang, \emph{Algebraic Number Theory}, 2nd ed., Graduate Texts in Mathematics \textbf{110},
+Springer, New York, 1994.
+
+\bibitem{LO} J. C. Lagarias and A. M. Odlyzko, \emph{Effective versions of the Chebotarev density theorem}, in:
+Algebraic Number Fields: $L$-Functions and Galois Properties (A. Fr\"ohlich, ed.), Academic Press, London, 1977,
+409--464.
+
+\bibitem{Neukirch} J. Neukirch, \emph{Algebraic Number Theory}, Grundlehren der Mathematischen Wissenschaften
+\textbf{322}, Springer, Berlin, 1999.
+
+\bibitem{Serre} J.-P. Serre, \emph{Linear Representations of Finite Groups}, Graduate Texts in Mathematics
+\textbf{42}, Springer, New York, 1977.
+
+\end{thebibliography}
+\end{document}
